@@ -1,0 +1,240 @@
+/*
+ * ==========================================================================
+ * IMPORTAÇÃO DO ARQUIVO BASE
+ * ==========================================================================
+ * (Estou assumindo um caminho relativo. Ajuste se necessário.)
+ */
+@import url('../base/_variables.css');
+
+
+/*
+ * ==========================================================================
+ * VARIÁVEIS ESPECÍFICAS DESTA PÁGINA
+ * ==========================================================================
+ * (Cores e sombras para o botão flutuante do WhatsApp)
+ */
+:root {
+  --cor-whatsapp: #25d366;
+  --cor-whatsapp-escuro: #20ba5a;
+  --sombra-whatsapp: 0 10px 40px rgba(37, 211, 102, 0.4);
+  --sombra-whatsapp-hover: 0 15px 50px rgba(37, 211, 102, 0.5);
+  --z-index-float: 2000; /* Z-index para botões flutuantes */
+}
+
+
+/*
+ * ==========================================================================
+ * CSS DA PÁGINA (PADRONIZADO)
+ * ==========================================================================
+ */
+
+ /* ===================== LOADING OVERLAY ===================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    color: white;
+    font-size: 18px;
+    gap: 15px;
+    display: none;
+    /* Mantém oculto até ser ativado */
+}
+
+.loading-spinner {
+    width: 55px;
+    height: 55px;
+    border: 6px solid #ffffff;
+    border-top: 6px solid #6f8bfd;
+    /* cor combinando com o sistema */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================================== */
+
+.page-header p {
+    font-size: var(--tamanho-fonte-base);
+    color: var(--cor-texto-secundario);
+    margin-top: var(--espacamento-pp); /* 5px */
+}
+
+/* Tabela de Pedidos
+--------------------------------------------------- */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table tbody tr {
+    transition: var(--transicao-padrao);
+    border-left: 3px solid transparent;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--cor-fundo-secundario);
+    border-left-color: var(--cor-marca-principal);
+}
+
+.data-table .btn-sm {
+    padding: var(--espacamento-p) var(--espacamento-m); /* 8px 16px */
+    font-size: var(--tamanho-fonte-pequeno); /* 14px */
+    min-width: 140px;
+    text-align: center;
+    display: inline-block;
+}
+
+/* --------------------------------------------------- */
+.status-badge {
+    padding: var(--espacamento-p) var(--espacamento-m); /* 5px 12px */
+    border-radius: 15px;
+    font-size: var(--tamanho-fonte-pequeno);
+    /*font-weight: var(--peso-fonte-normal);*/
+    color: var(--cor-texto-inverso);
+    /*text-transform: lowercase;*/
+    letter-spacing: 0.5px;
+    display: inline-block;
+    min-width: 200px;
+    max-width: 200px;
+    text-align: center;
+}
+
+/* Cores baseadas nos seus StatusOrdem */
+.status-nova { background-color: var(--cor-texto-secundario); }
+.status-em-analise { background-color: var(--cor-aviso); color: var(--cor-texto-principal); }
+.status-em-execucao { background-color: var(--cor-marca-clara); }
+.status-pronta { background-color: var(--cor-marca-mais-clara); }
+.status-entregue { background-color: var(--cor-sucesso); }
+.status-cancelado { background-color: var(--cor-erro); }
+.status-recusado { background-color: var(--cor-erro); }
+.status-aguardando-pagamento { background-color: var(--cor-marca-clara); }
+
+
+/* Modal de Detalhes do Pedido
+--------------------------------------------------- */
+#pedidoModal .divider {
+    height: 1px;
+    background-color: var(--cor-bordas);
+    margin: var(--espacamento-g) 0; /* 20px */
+}
+
+#pedidoModal h4 {
+    font-size: 1.1rem;
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+    margin-bottom: var(--espacamento-m); /* 15px */
+}
+
+#pedidoModal .info-section p {
+    color: var(--cor-texto-secundario);
+    margin-bottom: var(--espacamento-p); /* 10px */
+}
+
+/* Lista de Itens no Modal (Serviços e Peças) */
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--espacamento-g) 0; /* 20px */
+}
+
+.item-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espacamento-m); /* 12px */
+    border-radius: var(--raio-borda); /* 6px */
+    font-size: var(--tamanho-fonte-pequeno); /* 14px */
+}
+
+.item-list li:nth-child(odd) {
+    background-color: var(--cor-fundo-secundario);
+}
+
+.item-list li .item-nome {
+    color: var(--cor-texto-secundario);
+}
+
+.item-list li .item-valor {
+    font-weight: 500;
+    color: var(--cor-texto-principal);
+}
+
+.total-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: var(--espacamento-m); /* 15px */
+    border-top: 2px solid var(--cor-texto-principal);
+    margin-top: var(--espacamento-m); /* 15px */
+    font-size: 1.2rem;
+}
+
+.total-container strong {
+    color: var(--cor-texto-secundario);
+    margin-right: var(--espacamento-p); /* 10px */
+}
+
+#modalValorTotalPedido {
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-marca-principal);
+}
+
+/* Botões de Ação do Modal */
+.btn-success {
+    background-color: var(--cor-sucesso);
+    color: var(--cor-texto-inverso);
+}
+.btn-success:hover { background-color: #218838; } /* Cor escura customizada */
+
+.btn-danger {
+    background-color: var(--cor-erro);
+    color: var(--cor-texto-inverso);
+}
+.btn-danger:hover { background-color: #c82333; } /* Cor escura customizada */
+
+
+/* WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: var(--espacamento-gg); /* 32px */
+    right: var(--espacamento-gg); /* 32px */
+    background: linear-gradient(135deg, var(--cor-whatsapp), var(--cor-whatsapp-escuro));
+    color: var(--cor-texto-inverso);
+    padding: var(--espacamento-m) var(--espacamento-m); /* 16px 16px */
+    border-radius: 50px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-m); /* 16px */
+    box-shadow: var(--sombra-whatsapp);
+    font-weight: 600;
+    transition: var(--transicao-padrao);
+    z-index: var(--z-index-float);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: var(--sombra-whatsapp-hover);
+    animation: none;
+    color: var(--cor-texto-inverso);
+}

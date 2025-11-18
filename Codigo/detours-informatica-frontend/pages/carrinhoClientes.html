@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras - Detours OS</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+    <link rel="stylesheet" href="../src/css/pages/_carrinhoClientes.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Mercado Pago SDK -->
+    <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+
+<!-- LOADING OVERLAY (global) -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Processando...</p>
+</div>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <h1>Detours Informática</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <a href="carrinhoClientes.html" class="carrinho-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </a>
+            <div class="user-section">
+                <span class="welcome-text">Bem-vindo Usuário(a)!</span>
+                <div class="user-dropdown-container">
+                    <button class="user-dropdown-toggle" id="userDropdownToggle">
+                        <div class="user-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <ul>
+                            <li><a href="editarDadosClientes.html" id="editProfile">Editar Dados</a></li>
+                            <li class="divider"></li>
+                            <li><a href="login.html" id="logout" class="logout-option">Sair da Conta</a></li>
+                        </ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <h2 class="sidebar-title">MENU LATERAL</h2>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item">
+                    <a href="editarDadosClientes.html" class="nav-link">
+                        <span>Editar Dados</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="orcamentosCliente.html" class="nav-link">
+                        <span>Orçamentos</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pedidosClientes.html" class="nav-link">
+                        <span>Pedidos</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="catalogoClientes.html" class="nav-link">
+                        <span>Catálogo</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">
+                        <span>Encerrar Sessão</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Carrinho de Compras</h2>
+            <p>Confira os serviços e finalize o pagamento para iniciar a execução.</p>
+        </div>
+        
+        <div class="content-area">
+            <div class="products-section">
+                <h2 class="section-title"><i class="fas fa-tools"></i> SERVIÇO(S) AGUARDANDO PAGAMENTO</h2>
+
+                <div id="cartItemsContainer">
+                    </div>
+            </div>
+
+            <div class="summary-section">
+                <h2 class="section-title">RESUMO DO PEDIDO</h2>
+                <div class="summary-box">
+                    <div class="summary-line">
+                        <span>Valor dos Serviços:</span>
+                        <span class="value" id="summaryValue">R$ 0,00</span>
+                    </div>
+                    <div class="summary-line total-price">
+                        <span>Total a Pagar:</span>
+                        <span class="value" id="summaryTotal">R$ 0,00</span>
+                    </div>
+                    <p class="installment-detail">(Pagamento único)</p> 
+
+                    <button class="btn btn-success btn-checkout" id="btnFinalizarPagamento">Finalizar Pagamento</button>
+                    <a href="orcamentosCliente.html" class="btn btn-secondary btn-checkout">Voltar aos Orçamentos</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Seleção de Método de Pagamento -->
+    <div id="modalMetodoPagamento" class="modal-backdrop" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close-btn" id="fecharModalMetodo">&times;</button>
+            <div class="modal-body">
+                <h2 style="margin-bottom: 20px;">Escolha o Método de Pagamento</h2>
+                <div style="display: flex; gap: 15px; margin-bottom: 30px;">
+                    <button id="btnPagarPix" class="btn-metodo-pagamento" style="flex: 1; padding: 20px; border: 2px solid #009ee3; border-radius: 8px; background: #f0f8ff; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-qrcode" style="font-size: 2em; color: #009ee3; margin-bottom: 10px;"></i>
+                        <div style="font-weight: bold; color: #009ee3;">PIX</div>
+                        <div style="font-size: 0.9em; color: #666; margin-top: 5px;">Pagamento instantâneo</div>
+                    </button>
+                    <button id="btnPagarCartao" class="btn-metodo-pagamento" style="flex: 1; padding: 20px; border: 2px solid #009ee3; border-radius: 8px; background: #f0f8ff; cursor: pointer; transition: all 0.3s;">
+                        <i class="fas fa-credit-card" style="font-size: 2em; color: #009ee3; margin-bottom: 10px;"></i>
+                        <div style="font-weight: bold; color: #009ee3;">Cartão de Crédito</div>
+                        <div style="font-size: 0.9em; color: #666; margin-top: 5px;">Parcelamento disponível</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pagamento PIX -->
+    <div id="modalPagamentoPix" class="modal-backdrop" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <button class="modal-close-btn" id="fecharModalPix">&times;</button>
+            <div class="modal-body">
+                <h2 style="margin-bottom: 20px;">Pagamento via PIX</h2>
+                <div id="pixBrickContainer" style="margin: 20px 0;"></div>
+                <div id="pixQrCodeContainer" style="display: none; text-align: center; padding: 20px;">
+                    <p style="margin-bottom: 15px; font-weight: bold;">Escaneie o QR Code ou copie o código PIX:</p>
+                    <div id="qrCodeImage" style="margin: 20px auto; background: white; padding: 15px; border-radius: 8px; display: inline-block;"></div>
+                    <div id="pixCode" style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 15px 0; word-break: break-all; font-family: monospace; font-size: 0.9em;"></div>
+                    <button id="copiarPixCode" class="btn btn-success" style="width: 100%; margin-top: 10px;">Copiar Código PIX</button>
+                    <p id="statusPix" style="margin-top: 15px; font-weight: bold; color: #009ee3;"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Pagamento Cartão -->
+    <div id="modalPagamentoCartao" class="modal-backdrop" style="display: none;">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close-btn" id="fecharModalCartao">&times;</button>
+            <div class="modal-body">
+                <h2 style="margin-bottom: 20px;">Pagamento com Cartão</h2>
+                <div id="cardBrickContainer" style="margin: 20px 0;"></div>
+                <div id="statusCartao" style="margin-top: 20px; text-align: center; font-weight: bold;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Detours Informática. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://api.whatsapp.com/send?phone=553192732071&text=Olá,%20gostaria%20de%20mais%20informações!" target="_blank" class="whatsapp-float" id="whatsapp-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+    
+    <script type="module" src="../src/js/main.js"></script>
+</body>
+</html>

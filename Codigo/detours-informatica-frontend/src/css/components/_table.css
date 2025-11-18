@@ -1,0 +1,32 @@
+.tabela {
+  /* A classe principal para estilizar nossas tabelas de dados. */
+  width: 100%;
+  border-collapse: collapse; /* Remove o espaçamento duplo entre as células. */
+  background-color: var(--cor-fundo-principal);
+  font-size: var(--tamanho-fonte-pequeno); /* Tabelas costumam ter fontes um pouco menores */
+}
+
+.tabela th, .tabela td {
+  /* Estilo base para cabeçalhos (th) e células (td). */
+  padding: var(--espacamento-p) var(--espacamento-m);
+  text-align: left;
+  /* Usamos apenas borda inferior para um visual mais limpo e moderno. */
+  border-bottom: 1px solid var(--cor-bordas);
+}
+
+.tabela th {
+  /* Estilo específico para o cabeçalho (th = table header). */
+  font-weight: var(--peso-fonte-negrito);
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-secundario);
+}
+
+.tabela tbody tr:hover {
+  /* Efeito de hover nas linhas do corpo da tabela (tbody). */
+  background-color: var(--cor-fundo-secundario);
+}
+
+/* Opcional: Para a última linha não ter uma borda sobrando */
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}

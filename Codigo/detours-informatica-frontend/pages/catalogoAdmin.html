@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Catálogo (Administrador) - Detours OS</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+</head>
+
+<!-- LOADING OVERLAY (global) -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Processando...</p>
+</div>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <h1>Detours Informática</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-section">
+                <span class="welcome-text">Bem-vindo Administrador!</span>
+                <div class="user-dropdown-container">
+                    <button class="user-dropdown-toggle" id="userDropdownToggle">
+                        <div class="user-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <ul>
+                            <li><a href="editarDadosClientes.html" id="editProfile">Editar Dados</a></li>
+                            <li class="divider"></li>
+                            <li><a href="login.html" id="logout" class="logout-option">Sair da Conta</a></li>
+                        </ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="container">
+        <aside class="sidebar">
+        <h2 class="sidebar-title">MENU LATERAL</h2>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>Dashboard</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="editarDadosClientes.html" class="nav-link">
+                        <span>Editar Dados</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="gerenciarClientes.html" class="nav-link">
+                        <span>Gerenciar Clientes</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="gerenciarOrcamentos.html" class="nav-link">
+                        <span>Gerenciar Orçamentos</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="ordemDeServicoAdmin.html" class="nav-link">
+                        <span>Gerenciar Ordens de Serviço</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="catalogoAdmin.html" class="nav-link">
+                        <span>Gerenciar Catálogo</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">
+                        <span>Encerrar Sessão</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2 class="page-title">Gerenciar Catálogo</h2>
+            </div>
+
+            <div class="content-actions">
+                <div class="search-container">
+                    <input id="searchInput" type="text" class="search-input"
+                        placeholder="Buscar por nome do produto / serviço" />
+                    <button id="searchBtn" class="search-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <button id="addBtn" class="new-client-btn">+ Novo produto / serviço</button>
+            </div>
+
+            <div id="modalCadastroServico" class="modal-overlay">
+                <div class="modal"> 
+                    <div class="modal-header">
+                        <h3>Cadastrar Novo Serviço</h3>
+                        <button id="fecharModal" class="modal-close">&times;</button>
+                    </div>
+                    <form id="formCadastroServico">
+                        <div class="modal-body">
+                            
+                            <div class="form-group">
+                                <label for="nomeServico">Nome do Serviço:</label>
+                                <input type="text" id="nomeServico" required>
+                                <small>Texto simples, sem caracteres especiais.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tipoPreco">Tipo de Preço:</label>
+                                <select id="tipoPreco" required>
+                                    <option value="FIXO">Preço Fixo</option>
+                                    <option value="FAIXA">Faixa de Preço</option>
+                                    <option value="SOB_ORCAMENTO">Sob Orçamento</option>
+                                </select>
+                            </div>
+
+                            <div id="campoValorFixo" class="form-group">
+                                <label for="valorServico">Valor do Serviço:</label>
+                                <input type="text" id="valorServico">
+                                <small>Número com duas casas decimais. Ex: 123,45</small>
+                            </div>
+
+                            <div id="campoFaixaPreco" style="display:none;">
+                                <div class="form-group">
+                                    <label for="valorMinimo">Valor Mínimo:</label>
+                                    <input type="text" id="valorMinimo">
+                                </div>
+                                <div class="form-group">
+                                    <label for="valorMaximo">Valor Máximo:</label>
+                                    <input type="text" id="valorMaximo">
+                                    <small>Informe valores para a faixa de preço. Ex: 100,00</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="descricaoServico">Descrição:</label>
+                                <textarea id="descricaoServico"></textarea>
+                                <small>Texto descritivo (opcional).</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="observacaoServico">Observação:</label>
+                                <textarea id="observacaoServico"></textarea>
+                                <small>Informações adicionais (opcional).</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="imagemUrl">Imagem do Serviço (URL):</label>
+                                <input type="text" id="imagemUrl" placeholder="https://...">
+                                <small>Informe a URL da imagem ou deixe em branco.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="opcoesServico">Opções Específicas:</label>
+                                <textarea id="opcoesServico"
+                                    placeholder="Ex: Opção 1: ..., Opção 2: ..., Opção 3: ..."></textarea>
+                                <small>Use este campo para serviços com opções especiais (ex.: montagem de PC).</small>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Salvar</button>
+                        </div>
+                    </form>
+                    </div>
+            </div>
+
+            <div id="modalEditarServico" class="modal-overlay">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>Editar Serviço</h3>
+                        <button id="fecharModalEditar" class="modal-close">&times;</button>
+                    </div>
+                    <form id="formEditarServico">
+                        <div class="modal-body">
+                            <input type="hidden" id="editarIdServico">
+
+                            <div class="form-group">
+                                <label for="editarNomeServico">Nome do Serviço:</label>
+                                <input type="text" id="editarNomeServico" required>
+                                <small>Texto simples, sem caracteres especiais.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editarTipoPreco">Tipo de Preço:</label>
+                                <select id="editarTipoPreco" required>
+                                    <option value="FIXO">Preço Fixo</option>
+                                    <option value="FAIXA">Faixa de Preço</option>
+                                    <option value="SOB_ORCAMENTO">Sob Orçamento</option>
+                                </select>
+                            </div>
+
+                            <div id="editarCampoValorFixo" class="form-group">
+                                <label for="editarValorServico">Valor do Serviço:</label>
+                                <input type="text" id="editarValorServico">
+                                <small>Número com duas casas decimais. Ex: 123,45</small>
+                            </div>
+
+                            <div id="editarCampoFaixaPreco" style="display:none;">
+                                <div class="form-group">
+                                    <label for="editarValorMinimo">Valor Mínimo:</label>
+                                    <input type="text" id="editarValorMinimo">
+                                </div>
+                                <div class="form-group">
+                                    <label for="editarValorMaximo">Valor Máximo:</label>
+                                    <input type="text" id="editarValorMaximo">
+                                    <small>Informe valores para a faixa de preço. Ex: 100,00</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editarDescricaoServico">Descrição:</label>
+                                <textarea id="editarDescricaoServico"></textarea>
+                                <small>Texto descritivo (opcional).</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editarObservacaoServico">Observação:</label>
+                                <textarea id="editarObservacaoServico"></textarea>
+                                <small>Informações adicionais (opcional).</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editarImagemUrl">Imagem do Serviço (URL):</label>
+                                <input type="text" id="editarImagemUrl" placeholder="https://...">
+                                <small>Informe a URL da imagem ou deixe em branco.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editarOpcoesServico">Opções Específicas:</label>
+                                <textarea id="editarOpcoesServico"
+                                    placeholder="Ex: Opção 1: ..., Opção 2: ..., Opção 3: ..."></textarea>
+                                <small>Use este campo para serviços com opções especiais (ex.: montagem de PC).</small>
+                            </div>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        </div>
+                    </form>
+                    </div>
+            </div>
+
+            <div class="table-container">
+                <table class="clients-table">
+                    <thead>
+                        <tr>
+                            <th>Imagem</th>
+                            <th>Nome</th>
+                            <th>Preço</th>
+                            <th>Descrição</th>
+                            <th>Observação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalogTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Detours Informática. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="../src/js/main.js"></script>
+</body>
+</html>

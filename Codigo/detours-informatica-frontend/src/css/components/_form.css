@@ -1,0 +1,31 @@
+.form-group {
+  /* Usado para agrupar um label e um input, garantindo o espaçamento correto entre os campos. */
+  margin-bottom: var(--espacamento-m);
+}
+
+.form-label {
+  /* A etiqueta de identificação de um campo do formulário. */
+  display: block; /* Garante que o label ocupe sua própria linha. */
+  margin-bottom: var(--espacamento-p);
+  font-weight: var(--peso-fonte-negrito);
+  color: var(--cor-texto-principal);
+}
+
+.form-input {
+  /* O campo de entrada de dados padrão (texto, email, senha, etc.). */
+  width: 100%; /* Faz o input ocupar toda a largura do seu container. */
+  box-sizing: border-box; /* Garante que o padding não "estoure" a largura. */
+  padding: var(--espacamento-p) var(--espacamento-m);
+  border: 1px solid var(--cor-bordas);
+  border-radius: var(--raio-borda);
+  font-size: var(--tamanho-fonte-base);
+  font-family: var(--fonte-principal);
+  transition: var(--transicao-padrao);
+}
+
+.form-input:focus {
+  /* Estilo que se aplica quando o usuário está digitando no campo. */
+  outline: none; /* Remove a borda padrão do navegador. */
+  border-color: var(--cor-marca-principal);
+  box-shadow: var(--sombra-pequena); /* Cria um "brilho" sutil para indicar foco. */
+}

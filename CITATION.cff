@@ -1,0 +1,30 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: Detours Informática
+authors:
+  - family-names: Dias dos Santos
+    given-names: Isabella Luiza
+  - family-names: Ribeiro de Oliveira
+    given-names: Islayder Jackson
+  - family-names: Pereira Clemente
+    given-names: Leandro Alencar
+  - family-names: dos Santos
+    given-names: Nalanda Luiza
+  - family-names: Dias Abreu
+    given-names: Natalie Santana
+  - name-suffix: Professora
+    affiliation: PUC Minas
+    family-names: da Silva
+    given-names: Soraia Lúcia
+  - name-suffix: Professora
+    affiliation: PUC Minas
+    family-names: Ishitani
+    given-names: Lucila
+keywords:
+  - Service Management System
+  - Process Automation
+  - Operational Control
+repository-code: https://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2025-2-ti4-3126100-detours-informatica.git
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2025-12-16

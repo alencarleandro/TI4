@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - Detours OS</title>
+  <link rel="stylesheet" href="../src/css/main.css">
+</head>
+
+<!-- LOADING OVERLAY (global) -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Processando...</p>
+</div>
+
+<body>
+  <div class="layout">
+    <main class="cadastro-container">
+      <div class="cadastro-imagem">
+        <img src="../src/assets/images/img_telaCadastro.svg" alt="Ilustração de cadastro">
+      </div>
+
+      <div class="cadastro-form">
+        <div class="top-form">
+          <h2>Cadastro de Cliente</h2>
+          <a href="login.html" class="botao botao-voltar">Voltar</a>
+        </div>
+
+        <!-- Tipo de cadastro -->
+        <div class="form-group">
+          <label class="form-label">Tipo de Cadastro</label>
+          <div class="radio-group">
+            <label><input type="radio" name="tipoCadastro" value="pf" checked> Pessoa Física</label>
+            <label><input type="radio" name="tipoCadastro" value="pj"> Pessoa Jurídica</label>
+          </div>
+        </div>
+
+        <!-- Campos Pessoa Física -->
+        <div class="campos pf-campos">
+          <div class="form-group">
+            <label class="form-label" for="nome">Nome</label>
+            <input type="text" id="nome" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sobrenome">Sobrenome</label>
+            <input type="text" id="sobrenome" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cpf">CPF</label>
+            <input type="text" id="cpf" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input type="email" id="email" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="telefone">Telefone</label>
+            <input type="tel" id="telefone" class="form-input">
+          </div>
+          <div class="form-group form-group-password">
+            <label class="form-label" for="senha">Senha</label>
+            <div class="input-wrapper">
+              <input type="password" id="senha" class="form-input">
+              <button type="button" class="password-toggle-btn" aria-label="Mostrar ou ocultar senha"></button>
+            </div>
+          </div>
+          <div class="form-group form-group-password">
+            <label class="form-label" for="confirmarsenha">Confirmar Senha</label>
+            <div class="input-wrapper">
+              <input type="password" id="confirmarsenha" class="form-input">
+              <button type="button" class="password-toggle-btn" aria-label="Mostrar ou ocultar senha"></button>
+            </div>
+          </div>
+
+          <!-- Endereço Pessoa Física -->
+          <div class="form-group">
+            <label class="form-label" for="cep">CEP</label>
+            <input type="text" id="cep" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="numero">Número</label>
+            <input type="text" id="numero" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bairro">Bairro</label>
+            <input type="text" id="bairro" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cidade">Cidade</label>
+            <input type="text" id="cidade" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="estado">Estado</label>
+            <input type="text" id="estado" class="form-input">
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="rua">Rua</label>
+            <input type="text" id="rua" class="form-input">
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="complemento">Complemento</label>
+            <input type="text" id="complemento" class="form-input">
+          </div>
+        </div>
+
+        <!-- Campos Pessoa Jurídica -->
+        <div class="campos pj-campos oculto">
+          <div class="form-group">
+            <label class="form-label" for="razaoSocial">Razão Social</label>
+            <input type="text" id="razaoSocial" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nomeFantasia">Nome Fantasia</label>
+            <input type="text" id="nomeFantasia" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cnpj">CNPJ</label>
+            <input type="text" id="cnpj" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="emailPJ">Email</label>
+            <input type="email" id="emailPJ" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="telefonePJ">Telefone</label>
+            <input type="tel" id="telefonePJ" class="form-input">
+          </div>
+          <div class="form-group form-group-password">
+            <label class="form-label" for="senhaPJ">Senha</label>
+            <div class="input-wrapper">
+              <input type="password" id="senhaPJ" class="form-input">
+              <button type="button" class="password-toggle-btn" aria-label="Mostrar ou ocultar senha"></button>
+            </div>
+          </div>
+          <div class="form-group form-group-password">
+            <label class="form-label" for="confirmarsenhaPJ">Confirmar Senha</label>
+            <div class="input-wrapper">
+              <input type="password" id="confirmarsenhaPJ" class="form-input">
+              <button type="button" class="password-toggle-btn" aria-label="Mostrar ou ocultar senha"></button>
+            </div>
+          </div>
+
+          <!-- Endereço Pessoa Jurídica -->
+          <div class="form-group">
+            <label class="form-label" for="cepPJ">CEP</label>
+            <input type="text" id="cepPJ" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="numeroPJ">Número</label>
+            <input type="text" id="numeroPJ" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bairroPJ">Bairro</label>
+            <input type="text" id="bairroPJ" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cidadePJ">Cidade</label>
+            <input type="text" id="cidadePJ" class="form-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="estadoPJ">Estado</label>
+            <input type="text" id="estadoPJ" class="form-input">
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="ruaPJ">Rua</label>
+            <input type="text" id="ruaPJ" class="form-input">
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label" for="complementoPJ">Complemento</label>
+            <input type="text" id="complementoPJ" class="form-input">
+          </div>
+
+        </div>
+
+        <button id="btnCadastrar" class="botao botao-primario">Cadastrar</button>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="../src/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Clientes (Administrador) - Detours OS</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+    <link rel="stylesheet" href="../src/css/pages/_gerenciarClientes.css">
+</head>
+
+<!-- LOADING OVERLAY (global) -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Processando...</p>
+</div>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <h1>Detours Informática</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-section">
+                <span class="welcome-text">Bem-vindo Administrador!</span>
+                <div class="user-dropdown-container">
+                    <button class="user-dropdown-toggle" id="userDropdownToggle">
+                        <div class="user-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <ul>
+                            <li><a href="editarDadosClientes.html" id="editProfile">Editar Dados</a></li>
+                            <li class="divider"></li>
+                            <li><a href="login.html" id="logout" class="logout-option">Sair da Conta</a></li>
+                        </ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <h2 class="sidebar-title">MENU LATERAL</h2>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>Dashboard</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="editarDadosClientes.html" class="nav-link">
+                        <span>Editar Dados</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="gerenciarClientes.html" class="nav-link">
+                        <span>Gerenciar Clientes</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="gerenciarOrcamentos.html" class="nav-link">
+                        <span>Gerenciar Orçamentos</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="ordemDeServicoAdmin.html" class="nav-link">
+                        <span>Gerenciar Ordens de Serviço</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="catalogoAdmin.html" class="nav-link">
+                        <span>Gerenciar Catálogo</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">
+                        <span>Encerrar Sessão</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Gerenciar Clientes</h2>
+        </div>
+
+        <div class="content-actions">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Buscar por Nome / CPF / CNPJ" id="searchInput"/>
+          <button id="searchBtn" class="search-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+        </div>
+        </div>
+
+        <div class="table-container">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>Nome / Razão Social</th>
+                        <th>CPF/CNPJ</th>
+                        <th>Tipo</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="clientsTableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Detours Informática. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="viewClientDetailsModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Visualizar Cliente</h3>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="edit-form">
+                <div class="form-grid">
+                    <h4>Dados do Cliente</h4>
+                    
+                    <div class="info-group campo-pf">
+                        <label>Nome:</label>
+                        <span id="viewNome">-</span>
+                    </div>
+                    <div class="info-group campo-pf">
+                        <label>Sobrenome:</label>
+                        <span id="viewSobrenome">-</span>
+                    </div>
+
+                    <div class="info-group full-width campo-pj" style="display: none;">
+                        <label>Razão Social:</label>
+                        <span id="viewRazaoSocial">-</span>
+                    </div>
+                    <div class="info-group full-width campo-pj" style="display: none;">
+                        <label>Nome Fantasia:</label>
+                        <span id="viewNomeFantasia">-</span>
+                    </div>
+
+                    <div class="info-group">
+                        <label>CPF/CNPJ:</label>
+                        <span id="viewCpfCnpj">-</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Telefone:</label>
+                        <span id="viewTelefone">-</span>
+                    </div>
+                    <div class="info-group full-width">
+                        <label>Email:</label>
+                        <span id="viewEmail">-</span>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <h4>Endereço Principal</h4>
+                    <div id="viewEnderecoPrincipal" class="full-width">
+                        <p>Nenhum endereço principal encontrado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary">Fechar</button>
+        </div>
+    </div>
+</div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Editar Cliente</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+            <form id="editForm" class="edit-form">
+                <div class="form-grid" id="dadosClienteGrid">
+                <h4>Dados do Cliente</h4>
+                
+                <div class="form-group">
+                    <label for="editNome">Nome:</label>
+                    <input type="text" id="editNome" name="nome" class="form-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editSobrenome">Sobrenome:</label>
+                    <input type="text" id="editSobrenome" name="sobrenome" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="editCpfCnpj">CPF/CNPJ:</label>
+                    <input type="text" id="editCpfCnpj" name="cpf" class="form-input" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="editTelefone">Telefone:</label>
+                    <input type="text" id="editTelefone" name="telefone" class="form-input">
+                </div>
+                <div class="form-group full-width">
+                    <label for="editEmail">Email:</label>
+                    <input type="email" id="editEmail" name="email" class="form-input" readonly>
+                </div>
+            </div>
+
+                <div class="form-grid" id="enderecoGrid">
+                    <h4>Endereço Principal</h4>
+                    <div class="form-group">
+                        <label for="editCep">CEP:</label>
+                        <input type="text" id="editCep">
+                    </div>
+                    <div class="form-group">
+                        <label for="editComplemento">Complemento:</label>
+                        <input type="text" id="editComplemento">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="editRua">Rua:</label>
+                        <input type="text" id="editRua">
+                    </div>
+                    <div class="form-group">
+                        <label for="editNumero">Número:</label>
+                        <input type="text" id="editNumero">
+                    </div>
+                    <div class="form-group">
+                        <label for="editBairro">Bairro:</label>
+                        <input type="text" id="editBairro">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCidade">Cidade:</label>
+                        <input type="text" id="editCidade">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEstado">Estado:</label>
+                        <input type="text" id="editEstado">
+                    </div>
+                </div>
+            </form>
+        </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" id="btnRedefinirSenha">Redefinir Senha</button>
+                <button class="btn btn-secondary">Cancelar</button>
+                <button class="btn btn-primary" id="btnSalvarEdicao">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal modal-small">
+            <div class="modal-header">
+                <h3>Confirmar Exclusão</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="delete-confirmation">
+                    <div class="warning-icon">⚠️</div>
+                    <p>Tem certeza que deseja excluir o cliente <strong id="deleteClientName">-</strong>?</p>
+                    <p class="warning-text">Esta ação não pode ser desfeita.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary">Cancelar</button>
+                <button class="btn btn-danger">Confirmar Exclusão</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../src/js/main.js"></script>
+</body>
+
+</html>

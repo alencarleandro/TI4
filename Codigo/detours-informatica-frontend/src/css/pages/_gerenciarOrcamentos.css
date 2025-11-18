@@ -1,0 +1,337 @@
+/*
+ * ==========================================================================
+ * IMPORTAÇÃO DO ARQUIVO BASE
+ * ==========================================================================
+ * (Estou assumindo um caminho relativo. Ajuste se necessário.)
+ */
+@import url('../base/_variables.css');
+
+
+/* =================================================== */
+/* ESTILOS ESPECÍFICOS PARA A PÁGINA GERENCIAR ORÇAMENTOS */
+/* =================================================== */
+
+/* ===================== LOADING OVERLAY ===================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    color: white;
+    font-size: 18px;
+    gap: 15px;
+    display: none;
+    /* Mantém oculto até ser ativado */
+}
+
+.loading-spinner {
+    width: 55px;
+    height: 55px;
+    border: 6px solid #ffffff;
+    border-top: 6px solid #6f8bfd;
+    /* cor combinando com o sistema */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================================== */
+
+/* Ferramentas e Filtros
+--------------------------------------------------- */
+.catalog-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--espacamento-g);
+    /* 20px */
+    margin-bottom: var(--espacamento-gg);
+    /* 30px */
+}
+
+.filter-container {
+    display: flex;
+    gap: var(--espacamento-p);
+    /* 10px */
+    background-color: var(--cor-fundo-secundario);
+    /* #e9ecef */
+    padding: var(--espacamento-pp);
+    /* 5px */
+    border-radius: var(--raio-borda);
+    /* 8px */
+}
+
+.filter-container .btn {
+    background-color: transparent;
+    color: var(--cor-texto-principal);
+    /* #495057 */
+    font-weight: 500;
+    padding: var(--espacamento-p) var(--espacamento-m);
+    /* 8px 16px */
+    border-radius: var(--raio-borda);
+    /* 6px -> 8px */
+    transition: var(--transicao-padrao);
+}
+
+.filter-container .btn.active {
+    background: linear-gradient(135deg, var(--cor-marca-clara), var(--cor-marca-mais-clara));
+    color: var(--cor-texto-inverso);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    /* Sombra customizada */
+    transform: translateY(-2px);
+}
+
+/* Tabela de Dados
+--------------------------------------------------- */
+.data-table {
+    width: 100%;
+    background: var(--cor-fundo-principal);
+}
+
+/* ... (outras regras da tabela são definidas abaixo) ... */
+
+
+/* Badges de Status
+--------------------------------------------------- */
+.status-badge {
+    padding: var(--espacamento-pp) var(--espacamento-m);
+    /* 5px 12px */
+    border-radius: 15px;
+    /* Mantendo o raio customizado (pill shape) */
+    font-weight: var(--peso-fonte-negrito);
+    font-size: 12px;
+    /*text-transform: uppercase;*/
+    white-space: nowrap;
+}
+
+/* ... (regras de cores dos badges) ... */
+
+
+/* Conteúdo do Modal de Análise de Orçamento
+--------------------------------------------------- */
+.modal-body .info-section,
+.modal-body .action-section {
+    margin-bottom: var(--espacamento-g);
+    /* 25px */
+}
+
+.modal-body h4 {
+    font-size: var(--tamanho-fonte-base);
+    /* 16px */
+    color: var(--cor-marca-principal);
+    margin-bottom: var(--espacamento-m);
+    /* 15px */
+    border-bottom: 2px solid var(--cor-bordas);
+    /* #f1f3f4 */
+    padding-bottom: var(--espacamento-p);
+    /* 8px */
+}
+
+#modalClienteDescricao {
+    background-color: var(--cor-fundo-secundario);
+    /* #f8f9fa */
+    border-left: 3px solid var(--cor-marca-clara);
+    padding: var(--espacamento-p);
+    /* 10px */
+    border-radius: var(--raio-borda);
+    /* 4px -> 8px */
+    font-style: italic;
+    color: var(--cor-texto-secundario);
+    /* #495057 */
+}
+
+.action-section .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-p);
+    /* 8px */
+    margin-bottom: var(--espacamento-m);
+    /* 15px */
+}
+
+.action-section label {
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+    /* #495057 */
+    font-size: var(--tamanho-fonte-pequeno);
+    /* 14px */
+}
+
+.action-section input[type="number"],
+.action-section input[type="date"],
+.action-section textarea {
+    width: 100%;
+    padding: var(--espacamento-m);
+    /* 12px */
+    border: 1px solid var(--cor-bordas);
+    /* #ced4da */
+    border-radius: var(--raio-borda);
+    /* 6px -> 8px */
+    font-size: var(--tamanho-fonte-pequeno);
+    /* 14px */
+    transition: var(--transicao-padrao);
+}
+
+.action-section input:focus,
+.action-section textarea:focus {
+    border-color: var(--cor-marca-clara);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    outline: none;
+}
+
+.action-section input:disabled,
+.action-section textarea:disabled {
+    background-color: var(--cor-fundo-secundario);
+    cursor: not-allowed;
+    color: var(--cor-texto-secundario);
+    opacity: 1;
+}
+
+
+/* =================================================== */
+/* CORREÇÃO PARA O TEXTAREA DO ADMIN                   */
+/* =================================================== */
+.action-section textarea {
+    resize: vertical;
+    min-height: 80px;
+    flex-shrink: 0;
+}
+
+/* =================================================== */
+
+
+.info-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-m);
+    /* 12px */
+}
+
+.info-section>p {
+    margin: 0;
+}
+
+/* ======================================================= */
+/* ==   PADRÃO MESTRE DE ESTILO PARA TABELAS            == */
+/* ======================================================= */
+
+/* 1. O Container da Tabela
+-------------------------------------------------------------*/
+.table-container {
+    background-color: var(--cor-fundo-principal);
+    border-radius: calc(var(--raio-borda) + var(--espacamento-pp));
+    /* 12px */
+    box-shadow: var(--sombra-media);
+    overflow: hidden;
+    border: 1px solid var(--cor-bordas);
+    /* #e9ecef */
+}
+
+/* 2. A Tabela em si
+-------------------------------------------------------------*/
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* 3. Células do Cabeçalho (th) e de Dados (td)
+-------------------------------------------------------------*/
+.data-table th,
+.data-table td {
+    padding: var(--espacamento-m) var(--espacamento-g);
+    /* 16px 20px */
+    text-align: left;
+    vertical-align: middle;
+    color: var(--cor-texto-principal);
+    /* #495057 */
+}
+
+/* 4. Estilo do Cabeçalho (thead)
+-------------------------------------------------------------*/
+.data-table thead th {
+    background-color: var(--cor-fundo-secundario);
+    /* #f8f9fa */
+    font-size: var(--tamanho-fonte-pequeno);
+    /* 13px */
+    font-weight: var(--peso-fonte-negrito);
+    /*text-transform: uppercase;*/
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--cor-bordas);
+    /* #dee2e6 */
+}
+
+/* 5. Estilo do Corpo da Tabela (tbody)
+-------------------------------------------------------------*/
+.data-table tbody td {
+    font-size: var(--tamanho-fonte-pequeno);
+    /* 14px */
+    border-bottom: 1px solid var(--cor-bordas);
+    /* #e9ecef */
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: var(--cor-fundo-secundario);
+    /* #f8f9fa */
+}
+
+.data-table tbody tr:hover {
+    background-color: #eef2ff;
+    /* Cor de hover customizada */
+}
+
+/* =================================================== */
+/* CORREÇÃO FORÇADA DE ALINHAMENTO DA TABELA */
+/* =================================================== */
+/* Isso força o navegador a tratar seu layout como uma tabela,
+   ignorando qualquer 'display: flex' ou 'display: block' 
+   conflitante que possa vir do _reset.css ou _base.css */
+
+.data-table {
+    display: table;
+}
+
+.data-table thead {
+    display: table-header-group;
+}
+
+.data-table tbody {
+    display: table-row-group;
+}
+
+.data-table tr {
+    display: table-row;
+}
+
+.data-table th, 
+.data-table td {
+    display: table-cell;
+}
+
+/* =================================================== */
+/* O resto do seu CSS para .data-table continua abaixo */
+/* =================================================== */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* ... (etc) ... */

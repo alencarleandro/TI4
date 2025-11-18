@@ -1,0 +1,61 @@
+.botao {
+  display: inline-block;
+  padding: var(--espacamento-p) var(--espacamento-m);
+  font-family: var(--fonte-principal);
+  font-size: var(--tamanho-fonte-base);
+  font-weight: var(--peso-fonte-negrito);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--raio-borda);
+  transition: var(--transicao-padrao);
+}
+
+/* MODIFICADOR: Botão Primário (Ação Principal) */
+.botao-primario {
+  background-color: var(--cor-acao-primaria);
+  color: var(--cor-texto-inverso);
+}
+
+.botao-primario:hover {
+  background-color: var(--cor-acao-primaria-hover);
+}
+
+/* MODIFICADOR: Botão Secundário (Ação Alternativa) */
+.botao-secundario {
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-marca-principal);
+  border-color: var(--cor-bordas);
+}
+
+.botao-secundario:hover {
+  background-color: var(--cor-bordas);
+  color: var(--cor-texto-principal);
+}
+
+/* =============================================
+ * NOVOS MODIFICADORES
+ * =============================================
+ */
+
+/* MODIFICADOR: Botão de Sucesso */
+.botao-sucesso {
+  background-color: var(--cor-sucesso);
+  color: var(--cor-texto-inverso);
+}
+
+.botao-sucesso:hover {
+  background-color: #218838; /* Tom de verde um pouco mais escuro */
+}
+
+/* MODIFICADOR: Botão de Perigo */
+.botao-perigo {
+  background-color: var(--cor-erro);
+  color: var(--cor-texto-inverso);
+}
+
+.botao-perigo:hover {
+  background-color: #c82333; /* Tom de vermelho um pouco mais escuro */
+}
+

@@ -1,0 +1,178 @@
+/*
+ * ==========================================================================
+ * IMPORTAÇÃO DO ARQUIVO BASE
+ * ==========================================================================
+ * (Estou assumindo um caminho relativo. Ajuste se necessário.)
+ */
+@import url('../base/_variables.css');
+
+/* ===================== LOADING OVERLAY ===================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    color: white;
+    font-size: 18px;
+    gap: 15px;
+    display: none;
+    /* Mantém oculto até ser ativado */
+}
+
+.loading-spinner {
+    width: 55px;
+    height: 55px;
+    border: 6px solid #ffffff;
+    border-top: 6px solid #6f8bfd;
+    /* cor combinando com o sistema */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================================== */
+
+/* ==============================
+    LOGIN - LAYOUT PRINCIPAL
+   ============================== */
+.login-container-split {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 90%;
+    min-height: 600px;
+    background: var(--cor-fundo-principal);
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra-media);
+    flex-wrap: wrap;
+}
+
+/* ==============================
+    LOGIN - LADO ESQUERDO (IMAGEM)
+   ============================== */
+.login-imagem {
+    flex: 1 1 300px;
+    background-color: var(--cor-marca-clara);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--espacamento-g);
+}
+
+.login-imagem img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==============================
+    LOGIN - LADO DIREITO (FORMULÁRIO)
+   ============================== */
+.login-form {
+    flex: 1 1 300px;
+    padding: var(--espacamento-gg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espacamento-m);
+}
+
+.login-form h2 {
+    font-size: var(--tamanho-fonte-h2);
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+    position: relative;
+    margin-bottom: var(--espacamento-m);
+    text-align: center;
+}
+
+.login-form h2::after {
+    content: "";
+    position: absolute;
+    left: 50%; /* Traço Centralizado */
+    transform: translateX(-50%);
+    bottom: -6px;
+    width: 40px;
+    height: 3px;
+    background-color: var(--cor-acao-primaria);
+    border-radius: 2px;
+}
+
+/* ==============================
+    LOGIN - OPÇÕES DO FORMULÁRIO
+   ============================== */
+.form-group-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--espacamento-p);
+    font-size: var(--tamanho-fonte-pequeno);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-p);
+    cursor: pointer;
+    color: var(--cor-texto-principal);
+}
+
+.link-esqueci-senha {
+    color: var(--cor-acao-primaria);
+    text-decoration: none;
+    transition: var(--transicao-padrao);
+}
+
+.link-esqueci-senha:hover {
+    text-decoration: underline;
+    color: var(--cor-acao-primaria-hover);
+}
+
+/* ==============================
+    LOGIN - RESPONSIVO
+   ============================== */
+@media (max-width: 900px) {
+    .login-imagem {
+        display: none; /* Oculta a imagem em telas menores */
+    }
+
+    .login-container-split {
+        flex-direction: column;
+        max-width: 450px;
+        width: 90%;
+        min-height: auto;
+    }
+
+    .login-form {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: var(--espacamento-g);
+        box-shadow: var(--sombra-media);
+        border-radius: var(--raio-borda);
+    }
+}
+
+@media (max-width: 500px) {
+    .login-form {
+        padding: var(--espacamento-m);
+    }
+
+    .form-group-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

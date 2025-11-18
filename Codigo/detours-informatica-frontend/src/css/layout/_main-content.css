@@ -1,0 +1,51 @@
+:root {
+  --altura-header: 60px;
+  --largura-sidebar: 280px;
+}
+.main-content {
+  margin-left: var(--largura-sidebar);
+
+  flex: 1;
+  padding: 30px;
+  background: white;
+  min-height: calc(100vh - var(--altura-header));
+  
+  transition: margin-left 0.3s ease-in-out;
+}
+
+body.sidebar-closed .main-content {
+  margin-left: 0;
+}
+
+@media (max-width: 992px) {
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+
+@media (max-width: 768px) {
+
+  .tabela-container {
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .form-input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .secao-guia.display-flex-responsivo {
+      flex-direction: column;
+  }
+
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+}

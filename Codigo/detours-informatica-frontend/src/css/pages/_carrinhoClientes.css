@@ -1,0 +1,493 @@
+/*
+ * ==========================================================================
+ * IMPORTAÇÃO DO ARQUIVO BASE
+ * ==========================================================================
+ * (Estou assumindo um caminho relativo. Ajuste se necessário.)
+ */
+@import url('../base/_variables.css');
+
+
+/*
+ * ==========================================================================
+ * VARIÁVEIS ESPECÍFICAS DESTA PÁGINA
+ * ==========================================================================
+ * (Cores que não existem no _variables.css global)
+ */
+:root {
+  --cor-acao-laranja: #ff6600; 
+  --cor-fundo-pix-destaque: #e6f0ff; 
+  --cor-borda-pix-destaque: #c8d9eb;
+  --cor-texto-pix: var(--cor-marca-principal);
+  
+  --cor-whatsapp: #25d366;
+  --cor-whatsapp-escuro: #20ba5a;
+  --sombra-whatsapp: 0 10px 40px rgba(37, 211, 102, 0.4);
+  --sombra-whatsapp-hover: 0 15px 50px rgba(37, 211, 102, 0.5);
+
+  --z-index-float: 2000; /* Z-index para botões flutuantes */
+}
+
+
+/*
+ * ==========================================================================
+ * CSS DA PÁGINA (PADRONIZADO)
+ * ==========================================================================
+ */
+
+ /* ===================== LOADING OVERLAY ===================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    color: white;
+    font-size: 18px;
+    gap: 15px;
+    display: none;
+    /* Mantém oculto até ser ativado */
+}
+
+.loading-spinner {
+    width: 55px;
+    height: 55px;
+    border: 6px solid #ffffff;
+    border-top: 6px solid #6f8bfd;
+    /* cor combinando com o sistema */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================================== */
+
+.content-area {
+    display: flex;
+    gap: var(--espacamento-g);
+    margin-top: var(--espacamento-g);
+}
+
+.products-section {
+    flex: 2;
+    background-color: var(--cor-fundo-principal);
+    padding: var(--espacamento-g);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-pequena);
+}
+
+.summary-section {
+    flex: 1;
+}
+
+.section-title {
+    font-size: 1.1em;
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+    padding-bottom: var(--espacamento-m);
+    border-bottom: 1px solid var(--cor-bordas);
+    margin-bottom: var(--espacamento-m);
+}
+
+.progress-bar-container {
+    margin-bottom: var(--espacamento-g);
+    width: 100%;
+    box-shadow: var(--sombra-pequena);
+}
+
+.progress-bar {
+    display: flex;
+    justify-content: center;
+    padding: var(--espacamento-m) 0;
+    background-color: var(--cor-fundo-principal);
+    color: var(--cor-texto-secundario);
+    font-size: 0.9em;
+}
+
+.progress-bar .step {
+    padding: 0 var(--espacamento-m);
+}
+
+.progress-bar .step.active {
+    color: var(--cor-marca-principal); 
+    font-weight: var(--peso-fonte-negrito);
+}
+
+.progress-bar .arrow {
+    color: var(--cor-bordas);
+}
+
+.product-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: var(--espacamento-g) 0;
+    border-top: 1px solid var(--cor-bordas);
+}
+
+.product-info {
+    display: flex;
+    gap: 0px; 
+    flex: 2;
+}
+
+.pix-price {
+    font-size: 1.1em;
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-marca-principal); 
+}
+
+.installment-info {
+    font-size: 0.8em;
+    color: var(--cor-texto-principal);
+    margin-top: var(--espacamento-pp);
+}
+
+.product-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-g);
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: var(--transicao-padrao);
+}
+
+.remove-item:hover {
+    color: var(--cor-erro);
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--cor-bordas);
+    border-radius: var(--raio-borda); 
+    overflow: hidden; 
+}
+
+.qty-btn {
+    background: var(--cor-fundo-secundario); 
+    border: none;
+    padding: var(--espacamento-p) var(--espacamento-p);
+    cursor: pointer;
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+    font-size: 1em;
+    height: 35px; /* Mantido 35px para alinhamento */
+    width: 35px;  /* Mantido 35px para alinhamento */
+}
+
+.qty-value {
+    padding: var(--espacamento-p) var(--espacamento-p);
+    background-color: var(--cor-fundo-principal); 
+    min-width: var(--espacamento-g);
+    text-align: center;
+    font-weight: var(--peso-fonte-negrito);
+    font-size: 0.95em;
+    height: 35px; /* Mantido 35px para alinhamento */
+    line-height: calc(35px - (var(--espacamento-p) * 2)); 
+    border-left: 1px solid var(--cor-bordas); 
+    border-right: 1px solid var(--cor-bordas); 
+}
+
+.price-box {
+    text-align: right;
+    min-width: 120px;
+}
+
+.price-box .label {
+    display: block;
+    font-size: 0.75em;
+    color: var(--cor-texto-secundario);
+}
+
+.price-box .final-price {
+    font-size: 1.2em;
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-marca-principal); 
+    margin-top: var(--espacamento-pp);
+    display: block;
+}
+
+.summary-box {
+    background-color: var(--cor-fundo-principal);
+    padding: var(--espacamento-g);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-pequena);
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--espacamento-p);
+    font-size: 0.95em;
+}
+
+.summary-line .value {
+    font-weight: var(--peso-fonte-negrito);
+}
+
+.total-price {
+    padding-bottom: var(--espacamento-m);
+    border-bottom: 1px solid var(--cor-bordas);
+}
+
+.installment-detail {
+    font-size: 0.75em; 
+    color: var(--cor-texto-secundario); 
+    text-align: right;
+    margin-bottom: var(--espacamento-m);
+    font-weight: var(--peso-fonte-normal); 
+}
+
+.pix-highlight {
+    background-color: var(--cor-fundo-pix-destaque); 
+    border: 1px solid var(--cor-borda-pix-destaque); 
+    padding: var(--espacamento-m);
+    margin: var(--espacamento-m) 0;
+    border-radius: var(--raio-borda);
+    text-align: center;
+}
+
+.pix-highlight .pix-value {
+    font-size: 1.5em;
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-pix); 
+    margin: var(--espacamento-pp) 0;
+    display: block;
+}
+
+.btn-checkout {
+    display: block;
+    width: 100%;
+    padding: var(--espacamento-m);
+    margin: var(--espacamento-p) 0;
+    font-size: 1.1em;
+    font-weight: var(--peso-fonte-negrito);
+    border-radius: var(--raio-borda);
+    cursor: pointer;
+    text-align: center;
+}
+
+.modal-backdrop {
+    display: none; 
+    position: fixed; 
+    z-index: var(--z-index-modal-backdrop); 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(2px); 
+}
+
+.modal-content {
+    margin: 15% auto; 
+    padding: var(--espacamento-g);
+    max-width: 450px; 
+    position: relative;
+    z-index: var(--z-index-modal);
+    background-color: var(--cor-fundo-principal);
+    border-radius: var(--raio-borda); 
+    box-shadow: var(--sombra-media);
+}
+
+.modal-content .modal-close-btn {
+    position: absolute;
+    top: var(--espacamento-m);
+    right: var(--espacamento-m);
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: var(--cor-texto-secundario);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: var(--espacamento-p) 0 var(--espacamento-g) 0;
+    text-align: center;
+}
+
+.warning-icon-only { 
+    display: inline-block;
+    margin-bottom: var(--espacamento-g);
+}
+.warning-icon-only i {
+    font-size: 5em; 
+    color: var(--cor-aviso); 
+    text-shadow: 
+        -2px -2px 0 var(--cor-texto-principal), 
+        2px -2px 0 var(--cor-texto-principal), 
+        -2px 2px 0 var(--cor-texto-principal), 
+        2px 2px 0 var(--cor-texto-principal), 
+        0 0 0 var(--cor-texto-principal);
+}
+
+.large-alert-icon {
+    display: inline-block;
+    margin-bottom: var(--espacamento-m);
+}
+.large-alert-icon i {
+    font-size: 8em; 
+    color: var(--cor-aviso); 
+    text-shadow: 
+        -3px -3px 0 var(--cor-texto-principal), 
+        3px -3px 0 var(--cor-texto-principal), 
+        -3px 3px 0 var(--cor-texto-principal), 
+        3px 3px 0 var(--cor-texto-principal), 
+        -5px 0 0 var(--cor-texto-principal), 
+        5px 0 0 var(--cor-texto-principal);
+}
+
+#confirmation-modal .warning-icon i,
+#alert-modal .warning-icon i {
+    display: none; 
+}
+.warning-icon { display: none; }
+
+
+.delete-text {
+    font-size: 1.1em;
+    color: var(--cor-texto-principal);
+    margin-bottom: var(--espacamento-m);
+    line-height: 1.4;
+}
+
+.undo-warning {
+    display: block;
+    font-size: 0.9em;
+    color: var(--cor-erro); 
+    font-weight: var(--peso-fonte-negrito);
+    margin-top: var(--espacamento-pp);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--espacamento-m);
+    border-top: 1px solid var(--cor-bordas);
+}
+
+.btn-modal {
+    padding: var(--espacamento-m);
+    font-size: 1em;
+    font-weight: var(--peso-fonte-negrito);
+    border-radius: var(--raio-borda);
+    cursor: pointer;
+}
+
+.btn-modal.btn-gradient-info {
+    width: 100%;
+    background: linear-gradient(to bottom, var(--cor-marca-mais-clara), var(--cor-marca-clara)) !important;
+    border: 1px solid var(--cor-marca-clara) !important;
+    color: var(--cor-texto-inverso) !important;
+}
+.btn-modal.btn-gradient-info:hover {
+      background: linear-gradient(to bottom, var(--cor-marca-clara), var(--cor-marca-mais-clara)) !important;
+}
+
+.btn-modal.btn-cancelar {
+    background-color: var(--cor-texto-secundario) !important;
+    color: var(--cor-texto-inverso) !important;
+    border: 1px solid var(--cor-texto-secundario) !important;
+    width: 48%;
+}
+
+.btn-modal.confirm-delete-btn {
+    background-color: var(--cor-erro) !important;
+    color: var(--cor-texto-inverso) !important;
+    border-color: var(--cor-erro) !important;
+    width: 48%;
+}
+
+.small-modal {
+    max-width: 350px;
+    margin-top: 20%;
+}
+
+/* WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: var(--espacamento-gg);
+    right: var(--espacamento-gg);
+    background: linear-gradient(135deg, var(--cor-whatsapp), var(--cor-whatsapp-escuro));
+    color: var(--cor-texto-inverso);
+    padding: var(--espacamento-m) var(--espacamento-m);
+    border-radius: 50px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-p);
+    box-shadow: var(--sombra-whatsapp);
+    font-weight: 600;
+    transition: var(--transicao-padrao);
+    z-index: var(--z-index-float);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: var(--sombra-whatsapp-hover);
+    animation: none;
+    color: var(--cor-texto-inverso);
+}
+
+/* Estilos para botões de método de pagamento */
+.btn-metodo-pagamento {
+    transition: all 0.3s ease;
+}
+
+.btn-metodo-pagamento:hover {
+    background: #e0f2ff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 158, 227, 0.2);
+}
+
+.btn-metodo-pagamento:active {
+    transform: translateY(0);
+}
+
+/* Estilos para o container do QR Code PIX */
+#qrCodeImage img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Estilos para o código PIX */
+#pixCode {
+    user-select: all;
+    cursor: text;
+}
+
+/* Estilos para status de pagamento */
+#statusPix, #statusCartao {
+    padding: 10px;
+    border-radius: 4px;
+    margin-top: 15px;
+}

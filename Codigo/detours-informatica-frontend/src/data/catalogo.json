@@ -1,0 +1,619 @@
+    {
+    "components": [
+
+        {
+        "categoria": "CPU",
+        "tier": "entrada",
+        "marca": "Intel",
+        "modelo": "Pentium Gold G7400",
+        "ano": 2022,
+        "descricao": "Dual-core básico para escritório e HTPC",
+        "observacoes": "Compatível com LGA1700; inclui iGPU UHD",
+        "tags": ["Intel", "Office", "Budget", "HTPC"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "entrada",
+        "marca": "Intel",
+        "modelo": "Core i3-12100F",
+        "ano": 2022,
+        "descricao": "Quad-core eficiente para jogos 1080p e uso diário",
+        "observacoes": "Necessita GPU dedicada",
+        "tags": ["Intel", "Gaming 1080p", "LGA1700"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "intermediario",
+        "marca": "Intel",
+        "modelo": "Core i5-13400F",
+        "ano": 2023,
+        "descricao": "10 núcleos híbridos com ótimo custo-benefício",
+        "observacoes": "Necessita GPU dedicada",
+        "tags": ["Intel", "Gaming 1440p", "Productivity"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "intermediario",
+        "marca": "Intel",
+        "modelo": "Core i5-14500",
+        "ano": 2024,
+        "descricao": "Excelente para jogos competitivos e multitarefas",
+        "observacoes": "Inclui iGPU UHD Graphics",
+        "tags": ["Intel", "Gaming", "Streaming"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "topo",
+        "marca": "Intel",
+        "modelo": "Core i7-14700K",
+        "ano": 2023,
+        "descricao": "16 núcleos híbridos, ideal para gaming + streaming",
+        "observacoes": "Overclock liberado; exige bom cooler",
+        "tags": ["Intel", "Enthusiast", "Streaming", "LGA1700"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "topo",
+        "marca": "Intel",
+        "modelo": "Core i9-14900K",
+        "ano": 2023,
+        "descricao": "24 núcleos híbridos, altíssimo desempenho multitarefa",
+        "observacoes": "Necessita fonte robusta e refrigeração líquida",
+        "tags": ["Intel", "Workstation", "Gaming 4K", "Overclock"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "entrada",
+        "marca": "AMD",
+        "modelo": "Ryzen 3 4100",
+        "ano": 2022,
+        "descricao": "Quad-core acessível para tarefas simples e jogos leves",
+        "observacoes": "Compatível com AM4 e DDR4",
+        "tags": ["AMD", "AM4", "Budget", "Gaming 1080p"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "entrada",
+        "marca": "AMD",
+        "modelo": "Ryzen 5 4500",
+        "ano": 2022,
+        "descricao": "6 núcleos custo-benefício para 1080p",
+        "observacoes": "Sem iGPU; requer placa de vídeo dedicada",
+        "tags": ["AMD", "Budget", "Gaming 1080p"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "intermediario",
+        "marca": "AMD",
+        "modelo": "Ryzen 5 5600",
+        "ano": 2022,
+        "descricao": "6 núcleos com ótimo custo-benefício para jogos",
+        "observacoes": "Excelente em AM4 com DDR4",
+        "tags": ["AMD", "AM4", "Gaming 1440p"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "intermediario",
+        "marca": "AMD",
+        "modelo": "Ryzen 5 7600",
+        "ano": 2023,
+        "descricao": "6 núcleos Zen 4 em AM5, ótimo para jogos modernos",
+        "observacoes": "Requer DDR5 e AM5",
+        "tags": ["AMD", "AM5", "DDR5", "Gaming"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "topo",
+        "marca": "AMD",
+        "modelo": "Ryzen 7 7700X",
+        "ano": 2023,
+        "descricao": "8 núcleos de alto clock, excelente para gamers entusiastas",
+        "observacoes": "Ideal para builds de performance equilibrada",
+        "tags": ["AMD", "Gaming 1440p", "Streaming"]
+        },
+        {
+        "categoria": "CPU",
+        "tier": "topo",
+        "marca": "AMD",
+        "modelo": "Ryzen 9 7950X",
+        "ano": 2023,
+        "descricao": "16 núcleos Zen 4, brutal em produtividade e criação",
+        "observacoes": "Necessita refrigeração líquida potente",
+        "tags": ["AMD", "Workstation", "AM5", "Enthusiast"]
+        },
+
+
+        {
+        "categoria": "GPU",
+        "tier": "entrada",
+        "marca": "NVIDIA",
+        "modelo": "GeForce GTX 1650",
+        "ano": 2019,
+        "descricao": "Placa básica para jogos 1080p competitivos leves",
+        "observacoes": "Baixo consumo; ideal para PCs compactos",
+        "tags": ["NVIDIA", "Budget", "1080p", "Esports"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "entrada",
+        "marca": "NVIDIA",
+        "modelo": "GeForce GTX 1660 Super",
+        "ano": 2019,
+        "descricao": "Custo-benefício para 1080p alto e alguns jogos em 1440p",
+        "observacoes": "Sem suporte a Ray Tracing dedicado",
+        "tags": ["NVIDIA", "Budget", "1080p"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "entrada",
+        "marca": "NVIDIA",
+        "modelo": "GeForce RTX 3050",
+        "ano": 2022,
+        "descricao": "RTX de entrada com Ray Tracing e DLSS",
+        "observacoes": "Boa para jogos casuais em 1080p",
+        "tags": ["NVIDIA", "RayTracing", "DLSS", "1080p"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "intermediario",
+        "marca": "NVIDIA",
+        "modelo": "GeForce RTX 3060 Ti",
+        "ano": 2020,
+        "descricao": "Excelente custo-benefício para 1080p ultra e 1440p",
+        "observacoes": "Versão Ti entrega performance próxima ao RTX 3070",
+        "tags": ["NVIDIA", "1440p", "DLSS", "RayTracing"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "intermediario",
+        "marca": "NVIDIA",
+        "modelo": "GeForce RTX 4060",
+        "ano": 2023,
+        "descricao": "Bom equilíbrio de consumo e desempenho em 1080p/1440p",
+        "observacoes": "Mais eficiente que as gerações anteriores",
+        "tags": ["NVIDIA", "1080p", "1440p", "DLSS3"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "intermediario",
+        "marca": "NVIDIA",
+        "modelo": "GeForce RTX 4070",
+        "ano": 2023,
+        "descricao": "1440p de alta performance e 4K básico",
+        "observacoes": "Ótima para monitores 1440p 144Hz",
+        "tags": ["NVIDIA", "1440p", "DLSS3", "RayTracing"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "topo",
+        "marca": "NVIDIA",
+        "modelo": "GeForce RTX 4070 Ti Super",
+        "ano": 2024,
+        "descricao": "1440p ultra e 4K competitivo com bom custo relativo",
+        "observacoes": "Menos consumo que as GPUs topo absoluto",
+        "tags": ["NVIDIA", "1440p", "4K", "DLSS3"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "topo",
+        "marca": "NVIDIA",
+        "modelo": "GeForce RTX 4080 Super",
+        "ano": 2024,
+        "descricao": "Excelente para 4K ultra e criação de conteúdo",
+        "observacoes": "Necessita fonte de 750W+",
+        "tags": ["NVIDIA", "4K", "DLSS3", "RayTracing"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "topo",
+        "marca": "NVIDIA",
+        "modelo": "GeForce RTX 4090",
+        "ano": 2022,
+        "descricao": "Desempenho extremo para 4K e workloads de IA",
+        "observacoes": "Fonte recomendada: 850W+; conector 12VHPWR",
+        "tags": ["NVIDIA", "4K", "Enthusiast", "AI"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "entrada",
+        "marca": "AMD",
+        "modelo": "Radeon RX 6500 XT",
+        "ano": 2022,
+        "descricao": "Placa simples para jogos leves em 1080p",
+        "observacoes": "Baixa largura de banda, mas baixo consumo",
+        "tags": ["AMD", "Budget", "1080p"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "entrada",
+        "marca": "AMD",
+        "modelo": "Radeon RX 6600",
+        "ano": 2021,
+        "descricao": "Ótima relação custo-benefício em 1080p",
+        "observacoes": "Requer apenas 8 pinos de energia",
+        "tags": ["AMD", "Budget", "1080p"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "intermediario",
+        "marca": "AMD",
+        "modelo": "Radeon RX 6700 XT",
+        "ano": 2021,
+        "descricao": "Excelente para 1440p competitivo",
+        "observacoes": "Bom custo-benefício comparado a RTX 3060 Ti/3070",
+        "tags": ["AMD", "1440p", "RDNA2"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "intermediario",
+        "marca": "AMD",
+        "modelo": "Radeon RX 7700 XT",
+        "ano": 2023,
+        "descricao": "Ótima escolha para 1440p de alto desempenho",
+        "observacoes": "Consumo moderado, preço competitivo",
+        "tags": ["AMD", "1440p", "RDNA3"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "topo",
+        "marca": "AMD",
+        "modelo": "Radeon RX 7800 XT",
+        "ano": 2023,
+        "descricao": "1440p ultra e 4K básico com preço agressivo",
+        "observacoes": "Boa alternativa às RTX 4070/4070 Ti",
+        "tags": ["AMD", "1440p", "4K"]
+        },
+        {
+        "categoria": "GPU",
+        "tier": "topo",
+        "marca": "AMD",
+        "modelo": "Radeon RX 7900 XTX",
+        "ano": 2022,
+        "descricao": "Flagship da AMD para 4K e produtividade",
+        "observacoes": "Necessita fonte robusta (mín. 800W)",
+        "tags": ["AMD", "4K", "RDNA3", "Enthusiast"]
+        },
+
+
+        {
+        "categoria": "RAM",
+        "tier": "entrada",
+        "tipo": "DDR4",
+        "capacidade": "8GB",
+        "frequencia": "3200MHz",
+        "descricao": "Módulo de 8GB DDR4 indicado para upgrades básicos ou PCs de escritório",
+        "tags": ["DDR4", "8GB", "Budget", "Office"]
+        },
+        {
+        "categoria": "RAM",
+        "tier": "intermediario",
+        "tipo": "DDR4",
+        "capacidade": "16GB",
+        "frequencia": "3600MHz",
+        "descricao": "Módulo de 16GB DDR4 ideal para jogos em 1080p/1440p e multitarefas",
+        "tags": ["DDR4", "16GB", "Gaming"]
+        },
+        {
+        "categoria": "RAM",
+        "tier": "intermediario",
+        "tipo": "DDR5",
+        "capacidade": "16GB",
+        "frequencia": "5600MHz",
+        "descricao": "Módulo de 16GB DDR5 para plataformas modernas AM5 e LGA1700",
+        "tags": ["DDR5", "16GB", "Gaming", "Productivity"]
+        },
+        {
+        "categoria": "RAM",
+        "tier": "topo",
+        "tipo": "DDR5",
+        "capacidade": "32GB",
+        "frequencia": "6400MHz",
+        "descricao": "Módulo de 32GB DDR5 de alta performance para jogos pesados e criação de conteúdo",
+        "tags": ["DDR5", "32GB", "HighPerformance"]
+        },
+        {
+        "categoria": "RAM",
+        "tier": "topo",
+        "tipo": "DDR5",
+        "capacidade": "64GB",
+        "frequencia": "7200MHz",
+        "descricao": "Módulo de 64GB DDR5 voltado para workstations e entusiastas",
+        "tags": ["DDR5", "64GB", "Workstation", "Overclock"]
+        },
+
+
+        {
+        "categoria": "Armazenamento",
+        "tier": "entrada",
+        "tipo": "SSD SATA",
+        "capacidade": "240GB",
+        "descricao": "SSD SATA de baixo custo para sistemas básicos e uso de escritório",
+        "tags": ["SSD", "SATA", "240GB", "Budget", "Office"]
+        },
+        {
+        "categoria": "Armazenamento",
+        "tier": "entrada",
+        "tipo": "HDD",
+        "capacidade": "1TB",
+        "descricao": "HDD de 1TB para armazenamento em massa e backups simples",
+        "tags": ["HDD", "1TB", "Budget", "Storage"]
+        },
+        {
+        "categoria": "Armazenamento",
+        "tier": "intermediario",
+        "tipo": "SSD NVMe Gen3",
+        "capacidade": "500GB",
+        "descricao": "SSD NVMe Gen3 rápido para sistemas intermediários e jogos",
+        "tags": ["SSD", "NVMe", "500GB", "Gaming"]
+        },
+        {
+        "categoria": "Armazenamento",
+        "tier": "intermediario",
+        "tipo": "SSD NVMe Gen4",
+        "capacidade": "1TB",
+        "descricao": "SSD NVMe Gen4 com ótima velocidade para multitarefas e jogos AAA",
+        "tags": ["SSD", "NVMe", "1TB", "Gen4", "Gaming"]
+        },
+        {
+        "categoria": "Armazenamento",
+        "tier": "intermediario",
+        "tipo": "HDD",
+        "capacidade": "2TB",
+        "descricao": "HDD de 2TB para armazenar bibliotecas de jogos e arquivos grandes",
+        "tags": ["HDD", "2TB", "Storage"]
+        },
+        {
+        "categoria": "Armazenamento",
+        "tier": "topo",
+        "tipo": "SSD NVMe Gen4",
+        "capacidade": "2TB",
+        "descricao": "SSD NVMe Gen4 de alta velocidade para criadores de conteúdo e entusiastas",
+        "tags": ["SSD", "NVMe", "2TB", "Gen4", "HighPerformance"]
+        },
+        {
+        "categoria": "Armazenamento",
+        "tier": "topo",
+        "tipo": "SSD NVMe Gen5",
+        "capacidade": "2TB",
+        "descricao": "SSD NVMe Gen5 ultrarrápido para workstations e builds premium",
+        "tags": ["SSD", "NVMe", "2TB", "Gen5", "Workstation"]
+        },
+        {
+        "categoria": "Armazenamento",
+        "tier": "topo",
+        "tipo": "SSD NVMe Gen5",
+        "capacidade": "4TB",
+        "descricao": "SSD NVMe Gen5 de 4TB para uso extremo em projetos de vídeo, IA e jogos pesados",
+        "tags": ["SSD", "NVMe", "4TB", "Gen5", "Workstation", "Enthusiast"]
+        },
+
+
+        {
+        "categoria": "Placa-mãe",
+        "tier": "entrada",
+        "socket": "AM4",
+        "chipset": "B450",
+        "formato": "mATX",
+        "descricao": "Placa-mãe básica para processadores Ryzen até a série 5000",
+        "tags": ["AMD", "AM4", "B450", "Budget"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "entrada",
+        "socket": "LGA1700",
+        "chipset": "H610",
+        "formato": "mATX",
+        "descricao": "Opção econômica para Intel 12ª/13ª geração",
+        "tags": ["Intel", "LGA1700", "H610", "Budget"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "intermediario",
+        "socket": "AM4",
+        "chipset": "B550",
+        "formato": "ATX",
+        "descricao": "Boa escolha para Ryzen série 3000 e 5000, suporte a PCIe Gen4",
+        "tags": ["AMD", "AM4", "B550", "Gaming"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "intermediario",
+        "socket": "LGA1700",
+        "chipset": "B660",
+        "formato": "ATX",
+        "descricao": "Equilíbrio para Intel 12ª e 13ª gen com suporte DDR4/DDR5",
+        "tags": ["Intel", "LGA1700", "B660", "Gaming"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "intermediario",
+        "socket": "AM5",
+        "chipset": "B650",
+        "formato": "ATX",
+        "descricao": "Boa opção custo-benefício para processadores Ryzen 7000",
+        "tags": ["AMD", "AM5", "B650", "DDR5"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "topo",
+        "socket": "AM4",
+        "chipset": "X570",
+        "formato": "ATX",
+        "descricao": "Placa entusiasta para Ryzen 5000, suporte total a PCIe Gen4",
+        "tags": ["AMD", "AM4", "X570", "Overclock"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "topo",
+        "socket": "LGA1700",
+        "chipset": "Z790",
+        "formato": "ATX",
+        "descricao": "Placa premium para Intel 13ª/14ª gen com suporte DDR5",
+        "tags": ["Intel", "LGA1700", "Z790", "Overclock", "DDR5"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "topo",
+        "socket": "AM5",
+        "chipset": "X670E",
+        "formato": "ATX",
+        "descricao": "Opção de ponta para entusiastas Ryzen 7000, suporte PCIe Gen5",
+        "tags": ["AMD", "AM5", "X670E", "Overclock", "Gen5"]
+        },
+        {
+        "categoria": "Placa-mãe",
+        "tier": "topo",
+        "socket": "LGA1851",
+        "chipset": "Z890",
+        "formato": "ATX",
+        "descricao": "Plataforma mais recente da Intel para 15ª geração, suporte DDR5 e PCIe Gen5",
+        "tags": ["Intel", "LGA1851", "Z890", "DDR5", "Gen5", "Enthusiast"]
+        },
+
+
+        {
+        "categoria": "PSU",
+        "tier": "entrada",
+        "potencia": "450W",
+        "eficiencia": "80 Plus Bronze",
+        "descricao": "Fonte básica para PCs de baixo consumo, ideal para builds de entrada",
+        "tags": ["450W", "80 Plus Bronze", "Budget", "Office"]
+        },
+        {
+        "categoria": "PSU",
+        "tier": "entrada",
+        "potencia": "550W",
+        "eficiencia": "80 Plus Bronze",
+        "descricao": "Fonte econômica para sistemas intermediários com GPU de entrada",
+        "tags": ["550W", "80 Plus Bronze", "Budget"]
+        },
+        {
+        "categoria": "PSU",
+        "tier": "intermediario",
+        "potencia": "650W",
+        "eficiencia": "80 Plus Gold",
+        "descricao": "Boa escolha para builds com GPU intermediária e processador moderno",
+        "tags": ["650W", "80 Plus Gold", "Gaming", "Efficiency"]
+        },
+        {
+        "categoria": "PSU",
+        "tier": "intermediario",
+        "potencia": "750W",
+        "eficiencia": "80 Plus Gold",
+        "descricao": "Fonte confiável para sistemas com GPUs topo de linha de 400–4070 Ti",
+        "tags": ["750W", "80 Plus Gold", "Gaming", "HighPerformance"]
+        },
+        {
+        "categoria": "PSU",
+        "tier": "topo",
+        "potencia": "850W",
+        "eficiencia": "80 Plus Platinum",
+        "descricao": "Fonte premium para sistemas entusiastas e GPUs de alto consumo",
+        "tags": ["850W", "80 Plus Platinum", "Enthusiast"]
+        },
+        {
+        "categoria": "PSU",
+        "tier": "topo",
+        "potencia": "1000W",
+        "eficiencia": "80 Plus Platinum",
+        "descricao": "Fonte de alto desempenho para workstations e PCs com múltiplas GPUs",
+        "tags": ["1000W", "80 Plus Platinum", "Workstation", "Enthusiast"]
+        },
+        {
+        "categoria": "PSU",
+        "tier": "topo",
+        "potencia": "1200W",
+        "eficiencia": "80 Plus Titanium",
+        "descricao": "Fonte topo de linha para builds extremos e overclock pesado",
+        "tags": ["1200W", "80 Plus Titanium", "Extreme", "Overclock"]
+        },
+
+
+        {
+        "categoria": "Gabinete",
+        "tier": "entrada",
+        "formato": "mATX",
+        "descricao": "Gabinete compacto e econômico, ideal para builds de escritório ou PCs básicos",
+        "tags": ["mATX", "Budget", "Compact"]
+        },
+        {
+        "categoria": "Gabinete",
+        "tier": "entrada",
+        "formato": "ATX",
+        "descricao": "Gabinete básico com boa ventilação e espaço para placa de vídeo média",
+        "tags": ["ATX", "Budget", "Cooling"]
+        },
+        {
+        "categoria": "Gabinete",
+        "tier": "intermediario",
+        "formato": "ATX",
+        "descricao": "Gabinete com melhor fluxo de ar, suportando placas de vídeo maiores e refrigeração líquida básica",
+        "tags": ["ATX", "Gaming", "Cooling"]
+        },
+        {
+        "categoria": "Gabinete",
+        "tier": "intermediario",
+        "formato": "ATX",
+        "descricao": "Gabinete com painel de vidro, espaço para radiadores de 240-280mm e suporte a ventoinhas adicionais",
+        "tags": ["ATX", "Gaming", "Glass Panel", "Airflow"]
+        },
+        {
+        "categoria": "Gabinete",
+        "tier": "topo",
+        "formato": "ATX Full Tower",
+        "descricao": "Gabinete premium com suporte para radiadores de 360mm, múltiplos SSD/HDD, e excelente fluxo de ar",
+        "tags": ["ATX Full Tower", "HighPerformance", "WaterCooling"]
+        },
+        {
+        "categoria": "Gabinete",
+        "tier": "topo",
+        "formato": "ATX Full Tower",
+        "descricao": "Gabinete entusiasta com design modular, suporte a múltiplos GPUs e estética RGB completa",
+        "tags": ["ATX Full Tower", "Enthusiast", "RGB", "Modular"]
+        },
+
+
+        {
+        "categoria": "Cooler",
+        "tier": "entrada",
+        "tipo": "Air",
+        "descricao": "Cooler a ar básico para CPUs de baixo consumo e builds de entrada",
+        "tags": ["Air", "Budget", "Office"]
+        },
+        {
+        "categoria": "Cooler",
+        "tier": "entrada",
+        "tipo": "Air",
+        "descricao": "Cooler de torre compacto, bom para CPUs intermediárias sem overclock",
+        "tags": ["Air", "Budget", "Gaming"]
+        },
+        {
+        "categoria": "Cooler",
+        "tier": "intermediario",
+        "tipo": "Air",
+        "descricao": "Cooler a ar de maior desempenho com heatpipes extras para overclock moderado",
+        "tags": ["Air", "Gaming", "Overclock"]
+        },
+        {
+        "categoria": "Cooler",
+        "tier": "intermediario",
+        "tipo": "Liquid",
+        "descricao": "Cooler líquido All-in-One (AIO) de 240mm, ótimo para builds de médio porte",
+        "tags": ["Liquid", "240mm", "Gaming"]
+        },
+        {
+        "categoria": "Cooler",
+        "tier": "topo",
+        "tipo": "Liquid",
+        "descricao": "Cooler líquido premium de 360mm, ideal para overclock pesado e sistemas entusiastas",
+        "tags": ["Liquid", "360mm", "Enthusiast", "Overclock"]
+        },
+        {
+        "categoria": "Cooler",
+        "tier": "topo",
+        "tipo": "Air",
+        "descricao": "Cooler a ar de alto desempenho com múltiplos heatpipes e ventoinhas premium para builds extremas",
+        "tags": ["Air", "HighPerformance", "Overclock"]
+        }
+    ]
+    }

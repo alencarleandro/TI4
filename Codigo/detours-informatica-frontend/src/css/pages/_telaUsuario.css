@@ -1,0 +1,296 @@
+/*
+ * ==========================================================================
+ * IMPORTAÇÃO DO ARQUIVO BASE
+ * ==========================================================================
+ * (Estou assumindo um caminho relativo. Ajuste se necessário.)
+ */
+@import url('../base/_variables.css');
+
+
+/*
+ * ==========================================================================
+ * VARIÁVEIS ESPECÍFICAS DESTA PÁGINA
+ * ==========================================================================
+ * (Cores e sombras para o botão flutuante do WhatsApp)
+ */
+:root {
+  --cor-whatsapp: #25d366;
+  --cor-whatsapp-escuro: #20ba5a;
+  --sombra-whatsapp: 0 10px 40px rgba(37, 211, 102, 0.4);
+  --sombra-whatsapp-hover: 0 15px 50px rgba(37, 211, 102, 0.5);
+  --z-index-float: 99999;
+}
+
+
+/*
+ * ==========================================================================
+ * CSS DA PÁGINA (PADRONIZADO)
+ * ==========================================================================
+ */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: var(--fonte-principal);
+    background-color: var(--cor-fundo-secundario);
+    color: var(--cor-texto-principal);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    background: linear-gradient(135deg, var(--cor-marca-clara) 0%, var(--cor-marca-mais-clara) 100%);
+    color: var(--cor-texto-inverso);
+    padding: 0 var(--espacamento-g); /* 24px */
+    height: var(--altura-header);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--sombra-pequena);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-header); /* 100 */
+}
+
+.header-left h1 {
+    font-size: 1.25rem; /* 20px */
+    font-weight: 600; /* Mantido (não 400 ou 700) */
+    margin: 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-g); /* 24px */
+}
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-m); /* 16px */
+    position: relative;
+}
+
+.welcome-text {
+    font-size: var(--tamanho-fonte-pequeno); /* 14px */
+    font-weight: 500; /* Mantido (não 400 ou 700) */
+}
+
+/* Dropdown do Usuário */
+.user-dropdown-container {
+    position: relative;
+}
+
+.user-dropdown-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    color: var(--cor-texto-inverso);
+    gap: var(--espacamento-p); /* 8px */
+}
+
+.user-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 150%;
+    right: 0;
+    background-color: var(--cor-fundo-principal);
+    color: var(--cor-texto-principal);
+    border: 1px solid var(--cor-bordas);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-media);
+    min-width: 200px;
+    z-index: 1010; /* Acima do header */
+}
+
+.user-dropdown-menu.show {
+    display: block;
+}
+
+.user-dropdown-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: var(--espacamento-p) 0; /* 8px */
+}
+
+.user-dropdown-menu li a {
+    display: block;
+    padding: var(--espacamento-p) var(--espacamento-g); /* 8px 24px */
+    color: var(--cor-texto-principal);
+    text-decoration: none;
+    font-size: var(--tamanho-fonte-pequeno); /* 14px */
+}
+
+.user-dropdown-menu li a:hover {
+    background-color: var(--cor-fundo-secundario);
+}
+
+.user-dropdown-menu .divider {
+    height: 1px;
+    background-color: var(--cor-bordas);
+    margin: var(--espacamento-p) 0; /* 8px */
+}
+
+.logout-option {
+    color: var(--cor-erro) !important;
+}
+
+.main-content {
+    flex: 1;
+    padding: var(--espacamento-gg); /* 32px */
+    background: var(--cor-fundo-principal);
+    min-height: calc(100vh - var(--altura-header));
+    /*display: flex;*/
+    align-items: center;
+    justify-content: center;
+}
+
+.content-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--espacamento-gg) + var(--espacamento-p)); /* 40px */
+    max-width: 1100px;
+    width: 100%;
+    padding: var(--espacamento-g); /* 24px */
+}
+
+.illustration-container {
+    flex: 1;
+    max-width: 450px;
+    color: var(--cor-marca-clara);
+}
+
+.illustration-container svg {
+    width: 100%;
+    height: auto;
+}
+
+.text-content {
+    flex: 1;
+    max-width: 500px;
+}
+
+.text-content h2 {
+    font-size: var(--tamanho-fonte-h1); /* 2.5rem */
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+    margin-bottom: var(--espacamento-m); /* 1rem (16px) */
+    line-height: 1.2;
+}
+
+.text-content p {
+    font-size: 1.1rem; /* Mantido (não está na escala) */
+    color: var(--cor-texto-secundario);
+    margin-bottom: var(--espacamento-gg); /* 2rem (32px) */
+}
+
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--cor-marca-clara), var(--cor-marca-mais-clara));
+    color: var(--cor-texto-inverso);
+    padding: var(--espacamento-m) var(--espacamento-g); /* 16px 24px */
+    font-size: var(--tamanho-fonte-base); /* 1rem */
+    font-weight: 600; /* Mantido */
+    text-decoration: none;
+    border-radius: var(--raio-borda);
+    transition: var(--transicao-padrao);
+}
+
+.cta-button:hover {
+    background: linear-gradient(135deg, var(--cor-marca-clara), var(--cor-marca-mais-clara));
+    color: var(--cor-texto-inverso);
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+.footer {
+    background: var(--cor-fundo-secundario);
+    border-top: 1px solid var(--cor-bordas);
+    padding: var(--espacamento-m) 0; /* 16px */
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer-content {
+    padding: 0 var(--espacamento-g); /* 24px */
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: var(--tamanho-fonte-pequeno); /* 14px */
+    color: var(--cor-texto-secundario);
+}
+
+/* Carrinho */
+.carrinho-container {
+    color: var(--cor-texto-inverso);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transicao-padrao);
+}
+
+.carrinho-container:hover {
+    transform: scale(1.1);
+    color: var(--cor-texto-inverso);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .content-body {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .text-content h2 {
+        font-size: var(--tamanho-fonte-h2); /* 2rem */
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 0 var(--espacamento-m); /* 16px */
+    }
+    .welcome-text {
+        display: none;
+    }
+    .main-content {
+        padding: var(--espacamento-g) var(--espacamento-m); /* 24px 16px */
+    }
+}
+
+/* WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: var(--espacamento-gg); /* 32px */
+    right: var(--espacamento-gg); /* 32px */
+    background: linear-gradient(135deg, var(--cor-whatsapp), var(--cor-whatsapp-escuro));
+    color: var(--cor-texto-inverso);
+    padding: var(--espacamento-m) var(--espacamento-m); /* 16px 16px */
+    border-radius: 50px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: var(--espacamento-m); /* 16px */
+    box-shadow: var(--sombra-whatsapp);
+    font-weight: 600;
+    transition: var(--transicao-padrao);
+    z-index: var(--z-index-float);
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: var(--sombra-whatsapp-hover);
+    animation: none;
+    color: var(--cor-texto-inverso);
+}

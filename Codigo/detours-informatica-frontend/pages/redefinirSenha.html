@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir Senha - Detours OS</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+</head>
+
+<body>
+    <div class="layout">
+        <main class="redefinicao-container">
+
+            <div class="card">
+                <form id="formularioSenha"> 
+                    <header class="card-header">
+                        <div class="header-icon-wrapper">
+                            <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <h1>Crie uma Nova Senha</h1>
+                        <p class="texto-instrucao">Sua nova senha deve ser forte e diferente das senhas anteriores.</p>
+                    </header>
+
+                    <div class="card-body">
+                        <div id="mensagem" class="mensagem oculto"></div>
+
+                        <div class="form-group form-group-password">
+                            <label for="senha" class="form-label">Nova Senha</label>
+                            <input type="password" id="senha" class="form-input" placeholder="••••••••" required>
+                            <button type="button" class="password-toggle-btn" aria-label="Mostrar ou ocultar senha"></button>
+                        </div>
+
+                        <div class="form-group form-group-password">
+                            <label for="confirmarSenha" class="form-label">Confirmar Nova Senha</label>
+                            <input type="password" id="confirmarSenha" class="form-input" placeholder="••••••••" required>
+                            <button type="button" class="password-toggle-btn" aria-label="Mostrar ou ocultar senha"></button>
+                        </div>
+
+                        <div class="regras-senha">
+                            <ul>
+                                <li id="regra-tamanho">Mínimo 8 caracteres</li>
+                                <li id="regra-maiuscula">Uma letra maiúscula</li>
+                                <li id="regra-numero">Um número</li>
+                                <li id="regra-especial">Um caractere especial (!@#$)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <footer class="card-footer">
+                        <div class="botoes-acao">
+                            <button type="button" class="botao botao-secundario botao-cancelar">Cancelar</button>
+                            <button type="submit" id="botaoSalvar" class="botao botao-primario" disabled>Salvar Nova Senha</button>
+                        </div>
+                    </footer>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../src/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* _footer.css */
+
+.footer {
+    background: var(--cor-fundo-secundario);
+    border-top: 1px solid var(--cor-bordas);
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    margin-top: auto;
+    position: relative;
+    z-index: 800;
+}
+
+.footer-content {
+    padding: 0 20px;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 12px 0;
+    }
+    
+    .footer-content p {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 10px 0;
+    }
+    
+    .footer-content {
+        padding: 0 15px;
+    }
+    
+    .footer-content p {
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Ordens de Serviço (Admin) - Detours OS</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<!-- LOADING OVERLAY (global) -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Processando...</p>
+</div>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <h1>Detours Informática</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-section">
+                <span class="welcome-text">Bem-vindo Administrador!</span>
+                <div class="user-dropdown-container">
+                    <button class="user-dropdown-toggle" id="userDropdownToggle">
+                        <div class="user-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <ul>
+                            <li><a href="editarDadosClientes.html" id="editProfile">Editar Dados</a></li>
+                            <li class="divider"></li>
+                            <li><a href="login.html" id="logout" class="logout-option">Sair da Conta</a></li>
+                        </ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <h2 class="sidebar-title">MENU LATERAL</h2>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>Dashboard</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="editarDadosClientes.html" class="nav-link">
+                        <span>Editar Dados</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="gerenciarClientes.html" class="nav-link">
+                        <span>Gerenciar Clientes</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="gerenciarOrcamentos.html" class="nav-link">
+                        <span>Gerenciar Orçamentos</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="ordemDeServicoAdmin.html" class="nav-link">
+                        <span>Gerenciar Ordens de Serviço</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="catalogoAdmin.html" class="nav-link">
+                        <span>Gerenciar Catálogo</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">
+                        <span>Encerrar Sessão</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Gerenciar Ordens de Serviço</h2>
+            <p>Acompanhe e atualize o status de todos os pedidos ativos e finalizados.</p>
+        </div>
+
+        <div class="content-container">
+            <div class="catalog-tools">
+                <input type="text" id="searchInput" placeholder="Buscar por nº da OS ou nome do cliente...">
+                <div class="filter-container">
+                    <button class="btn btn-secondary active" data-filter="AGUARDANDO_PAGAMENTO">Pagamento Pendente</button>
+                    <button class="btn btn-secondary" data-filter="EM_EXECUCAO">Em Execução</button>
+                    <button class="btn btn-secondary" data-filter="PRONTA">Prontas</button>
+                    <button class="btn btn-secondary" data-filter="ENTREGUE">Entregues</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nº OS</th>
+                            <th>Cliente</th>
+                            <th>Serviço</th>
+                            <th>Data Prevista</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="osAdminTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Detours Informática. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="osDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Detalhes da OS #-</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h4>Dados do Cliente e Pedido</h4>
+                    <p><strong>Cliente:</strong> <span id="modalClienteNome">-</span></p>
+                    <p><strong>Serviço Principal:</strong> <span id="modalServicoNome">-</span></p>
+                    <p><strong>Valor Pago:</strong> <span id="modalValor">-</span></p>
+                </div>
+                <hr>
+
+                <div class="action-section">
+                    <h4>Gerenciar Pedido</h4>
+                    <div class="form-group">
+                        <label for="modalUpdateStatus">Alterar Status</label>
+                        <select id="modalUpdateStatus">
+                            <option value="AGUARDANDO_PAGAMENTO">Aguardando Pagamento</option>
+                            <option value="EM_EXECUCAO">Em Execução</option>
+                            <option value="PRONTA">Pronta</option>
+                            <option value="ENTREGUE">Entregue</option>
+                            <option value="CANCELADO">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalUpdateDataPrevista">Atualizar Data Prevista</label>
+                        <input type="date" id="modalUpdateDataPrevista">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnGerarPDF" class="btn btn-secondary" style="margin-right: auto;">
+                    <i class="fas fa-file-pdf"></i> Gerar PDF
+                </button>
+                <button id="btnConfirmarPagamento" class="btn btn-primary" style="display: none;">Confirmar Pagamento</button>
+                <button id="btnSalvarAlteracoes" class="btn btn-success">Salvar Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../src/js/main.js"></script>
+</body>
+</html>

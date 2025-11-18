@@ -1,0 +1,58 @@
+# =====================================
+# BACKEND (Java / Spring Boot)
+# =====================================
+
+# Compiled class files
+*.class
+
+# Log files
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Gradle / Maven
+target/
+build/
+out/
+.gradle/
+mvnw
+mvnw.cmd
+
+# =====================================
+# FRONTEND (HTML / JS / Node)
+# =====================================
+
+# Node modules and build
+node_modules/
+dist/
+coverage/
+*.map
+
+# =====================================
+# SISTEMA / WINDOWS
+# =====================================
+
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,55 @@
+/* ==============================================
+    REDEFINIÇÃO DE SENHA
+   ============================================== */
+
+/* LAYOUT */
+.redefinicao-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: var(--espacamento-g);
+}
+
+.redefinicao-container .card {
+    width: 100%;
+    max-width: 450px;
+}
+
+.redefinicao-container .card-header {
+    text-align: center;
+    background-color: transparent;
+    border-bottom: none;
+    padding-bottom: var(--espacamento-p);
+}
+
+.redefinicao-container .card-header h1 {
+    font-size: var(--tamanho-fonte-h2);
+    margin-bottom: var(--espacamento-p);
+}
+
+.texto-instrucao {
+    font-size: var(--tamanho-fonte-base);
+    color: var(--cor-texto-secundario);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.redefinicao-container .card-body {
+    padding-top: var(--espacamento-m);
+}
+
+/* Link - Voltar*/
+
+.link-voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacamento-p);
+    text-decoration: none;
+    color: var(--cor-texto-secundario);
+    font-weight: var(--peso-fonte-negrito);
+    transition: var(--transicao-padrao);
+    padding: var(--espacamento-p);
+    border-radius: var(--raio-borda);
+}

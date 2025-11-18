@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperação de Senha - Detours OS</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+</head>
+
+<body>
+    <div class="layout">
+        <main class="redefinicao-container">
+
+            <div class="card">
+                <header class="card-header">
+                    <h1>Recuperação de Senha</h1>
+                    <p class="texto-instrucao">Digite seu e-mail para receber um link de recuperação.</p>
+                </header>
+
+                <div class="card-body">
+                    <div id="mensagem" class="mensagem oculto"></div>
+
+                    <form id="formularioRecuperacao">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Endereço de E-mail</label>
+                            <input type="email" id="email" class="form-input" placeholder="Digite seu e-mail" required>
+                        </div>
+
+                        <button type="submit" id="botaoEnviar" class="botao botao-primario full-width">
+                            <span class="texto-botao">Enviar Link de Recuperação</span>
+                            <div class="indicador-carregamento oculto"></div>
+                        </button>
+                    </form>
+
+                    <a href="login.html" class="link-voltar">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+                        </svg>
+                        Voltar para o Login
+                    </a>
+                </div>
+                
+            </div>
+
+        </main>
+    </div>
+    <script type="module" src="../src/js/main.js"></script>
+</body>
+</html>

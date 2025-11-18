@@ -1,0 +1,32 @@
+:root {
+  --largura-sidebar: 280px;
+  --altura-header: 70px;
+  --espacamento-g: 20px;
+}
+
+body {
+  font-family: var(--fonte-principal);
+  font-size: var(--tamanho-fonte-base);
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-principal);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--peso-fonte-negrito);
+}
+
+h1 { font-size: var(--tamanho-fonte-h1); }
+h2 { font-size: var(--tamanho-fonte-h2); }
+h3 { font-size: var(--tamanho-fonte-h3); }
+
+a {
+  color: var(--cor-marca-principal);
+  text-decoration: none;
+  transition: var(--transicao-padrao);
+}
+
+a:hover {
+  color: var(--cor-marca-clara);
+  text-decoration: underline;
+}

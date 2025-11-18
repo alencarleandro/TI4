@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Detours OS</title>
+
+
+    <link rel="stylesheet" href="../src/css/pages/dashboard.css">
+    <link rel="stylesheet" href="../src/css/main.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <h1>Detours Informática</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-section">
+                <span class="welcome-text">Bem-vindo Administrador!</span>
+                <div class="user-dropdown-container">
+                    <button class="user-dropdown-toggle" id="userDropdownToggle">
+                        <div class="user-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z"
+                                    fill="currentColor" />
+                                <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z"
+                                    fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="dropdown-arrow">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 10L12 15L17 10H7Z" fill="currentColor" />
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <ul>
+                            <li><a href="editarDadosClientes.html" id="editProfile">Editar Dados</a></li>
+                            <li class="divider"></li>
+                            <li><a href="login.html" id="logout" class="logout-option">Sair da Conta</a></li>
+                        </ul>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <aside class="sidebar">
+        <h2 class="sidebar-title">MENU LATERAL</h2>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item active">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>Dashboard</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="editarDadosClientes.html" class="nav-link">
+                        <span>Editar Dados</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item ">
+                    <a href="gerenciarClientes.html" class="nav-link">
+                        <span>Gerenciar Clientes</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="gerenciarOrcamentos.html" class="nav-link">
+                        <span>Gerenciar Orçamentos</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="ordemDeServicoAdmin.html" class="nav-link">
+                        <span>Gerenciar Ordens de Serviço</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="catalogoAdmin.html" class="nav-link">
+                        <span>Gerenciar Catálogo</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">
+                        <span>Encerrar Sessão</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h2 class="page-title">Dashboard</h2>
+            <p>Aqui você pode visualizar as principais métricas e informações do sistema.</p>
+            <button id="downloadPdfBtn"
+                style="padding: 8px 12px; background-color: #0d6efd; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-download" viewBox="0 0 16 16">
+                    <path
+                        d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z" />
+                    <path
+                        d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z" />
+                </svg>
+                <span>Baixar PDF</span>
+            </button>
+        </div>
+        <section class="secao secao-kpi">
+            <h2 class="secao-titulo">KPIs Principais</h2>
+
+            <div class="cards-kpi">
+                <div class="card">
+                    <p>Orçamentos Pendentes</p>
+                    <h3 id="kpiOrcPendentes"></h3>
+                </div>
+                <div class="card">
+                    <p>Aguardando Pagamento</p>
+                    <h3 id="kpiAguardando"></h3>
+                </div>
+                <div class="card">
+                    <p>Faturamento (Mês)</p>
+                    <h3 id="kpiFaturamento"></h3>
+                </div>
+                <div class="card">
+                    <p>Novos Clientes (Mês)</p>
+                    <h3 id="kpiClientes"></h3>
+                </div>
+            </div>
+            <br><br><br>
+        </section>
+
+
+        <section class="secao secao-operacional">
+            <h2 class="secao-titulo">Funil Operacional</h2>
+
+            <div class="listas-acao">
+                <div class="card lista-card">
+                    <div class="card-header">
+                        <h3>Novas Solicitações</h3>
+                    </div>
+                    <div class="card-body">
+                        <table>
+                            <tbody id="listaOrcamentos"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card lista-card">
+                    <div class="card-header">
+                        <h3>Prontas Para Entrega</h3>
+                    </div>
+                    <div class="card-body">
+                        <table>
+                            <tbody id="listaProntas"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <br> <br>
+            <div class="grafico-card card graf-status">
+                <div class="card-header">
+                    <h3>Pedidos por Status</h3>
+                </div>
+
+                <div class="card-body"><canvas id="chartStatus"></canvas></div>
+            </div>
+        </section>
+
+
+        <section class="secao secao-desempenho">
+            <h2 class="secao-titulo">Desempenho</h2>
+
+            <div class="graficos-dupla">
+                <div class="grafico-card card">
+                    <div class="card-header">
+                        <h3> Faturamento últimos 30 dias</h3>
+                    </div>
+                    <div class="card-body"><canvas id="chartFaturamento"></canvas></div>
+                </div>
+
+                <div class="grafico-card card">
+                    <div class="card-header">
+                        <h3>Top 5 Serviços Mais Populares</h3>
+                    </div>
+                    <div class="card-body"><canvas id="chartServicos"></canvas></div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Detours Informática. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script type="module" src="../src/js/main.js"></script>
+
+    <script type="module" src="../src/js/pages/dashboard.js"></script>
+
+</body>
+
+</html>

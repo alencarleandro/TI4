@@ -1,0 +1,162 @@
+/* ==============================================
+    REDEFINIR SENHA
+   ============================================== */
+
+/* LAYOUT */
+.redefinicao-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: var(--espacamento-g);
+}
+
+.redefinicao-container .card {
+    width: 100%;
+    max-width: 450px;
+    border: none;
+    border-radius: var(--raio-borda-grande, 12px);
+    box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.2);
+}
+
+/* Header */
+.redefinicao-container .card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: transparent;
+    border-bottom: 1px solid var(--cor-bordas);
+    padding: var(--espacamento-gg);
+}
+
+.header-icon-wrapper {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    background-color: var(--cor-marca-mais-clara);
+    border-radius: 50%;
+    margin-bottom: var(--espacamento-m);
+}
+
+.header-icon {
+    color: var(--cor-bordas);
+}
+
+.redefinicao-container .card-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--cor-texto-principal);
+    margin-bottom: var(--espacamento-p);
+}
+
+.texto-instrucao {
+    font-size: var(--tamanho-fonte-base);
+    color: var(--cor-texto-secundario);
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.redefinicao-container .card-body {
+    padding: var(--espacamento-gg);
+}
+
+/* Lista de Regras */
+.regras-senha {
+    margin-top: var(--espacamento-g);
+}
+.regras-senha ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espacamento-p);
+}
+
+.regras-senha li {
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--cor-texto-secundario);
+    transition: color 0.3s ease;
+}
+
+.regras-senha li::before {
+    content: '○';
+    font-size: 1.2em;
+    line-height: 1;
+    margin-right: 0.5rem;
+    color: #d1d5db;
+    transition: content 0.3s ease, color 0.3s ease;
+}
+
+.regras-senha li.valida {
+    color: var(--cor-sucesso);
+}
+
+.regras-senha li.valida::before {
+    content: '●';
+    color: var(--cor-sucesso);
+}
+
+.regras-senha li.invalida {
+    color: var(--cor-erro);
+}
+
+.regras-senha li.invalida::before {
+    content: '●';
+    color: var(--cor-erro);
+}
+
+.redefinicao-container .card-footer {
+    background-color: var(--cor-fundo-secundario);
+    padding: var(--espacamento-m);
+}
+
+.botoes-acao {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--espacamento-m);
+}
+
+/* =================================================== */
+/* ESTILOS DE BOTÃO (ADICIONADO) */
+/* =================================================== */
+
+/* Estilo para o botão primário no estado normal (habilitado) */
+.botao.botao-primario {
+    background-color: var(--cor-acao-primaria);
+    color: var(--cor-texto-inverso);
+    border: 1px solid var(--cor-acao-primaria);
+    cursor: pointer;
+    transition: var(--transicao-padrao);
+}
+
+/* Estilo para quando o mouse passa por cima do botão habilitado */
+.botao.botao-primario:hover {
+    background-color: var(--cor-acao-primaria-hover);
+    border-color: var(--cor-acao-primaria-hover);
+}
+
+/* Estilo para o botão primário QUANDO ele estiver desabilitado */
+.botao.botao-primario:disabled {
+    background-color: var(--cor-bordas); 
+    border-color: var(--cor-bordas);
+    color: var(--cor-texto-secundario);
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.botao-perigo-outline {
+    background-color: transparent;
+    color: var(--cor-erro);
+    border: 1px solid var(--cor-erro);
+}
+
+.botao-perigo-outline:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: var(--cor-erro);
+}

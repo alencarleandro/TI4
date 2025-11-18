@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styleguide - Detours OS</title>
+  <link rel="stylesheet" href="src/css/base/_base.css">
+  <link rel="stylesheet" href="src/css/layout/_header.css">
+  <link rel="stylesheet" href="src/css/components/_dropdown.css">
+  <link rel="stylesheet" href="src/css/layout/_sidebar.css">
+  <link rel="stylesheet" href="src/css/main.css">
+</head>
+<body>
+  
+  <header class="header">
+      <div class="header-left">
+          <h1>Detours Informática</h1>
+      </div>
+      <div class="header-right">
+          <div class="user-section">
+              <span class="welcome-text">Bem-vindo Administrador!</span>
+              <div class="user-dropdown-container">
+                  <button class="user-dropdown-toggle" id="userDropdownToggle">
+                      <div class="user-icon">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="currentColor"/>
+                              <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="currentColor"/>
+                          </svg>
+                      </div>
+                      <div class="dropdown-arrow">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
+                          </svg>
+                      </div>
+                  </button>
+                  <div class="user-dropdown-menu" id="userDropdownMenu">
+                      <ul>
+                          <li><a href="#" id="editProfile">Editar Dados</a></li>
+                          <li><a href="#" id="myPurchases">Minhas Compras</a></li>
+                          <li><a href="#" id="contactUs">Fale Conosco</a></li>
+                          <li class="divider"></li>
+                          <li><a href="#" id="logout" class="logout-option">Sair da Conta</a></li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </header>
+
+    <aside class="sidebar">
+        <h2 class="sidebar-title">MENU LATERAL</h2>
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>Dashboard</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="#" class="nav-link">
+                        <span>Clientes</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>Orçamentos</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>Ordens de Serviço</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span>Catálogo</span>
+                        <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+    <main class="main-content">
+      
+      <section class="secao-guia">
+        <h2>Botões</h2>
+        <div class="item-componente">
+          <p><strong>Botão Primário</strong></p>
+          <button class="botao botao-primario">Aprovar Orçamento</button>
+        </div>
+        <div class="item-componente">
+          <p><strong>Botão Secundário</strong></p>
+          <button class="botao botao-secundario">Cancelar</button>
+        </div>
+        <div class="item-componente">
+          <p><strong>Botão de Sucesso</strong></p>
+          <button class="botao botao-sucesso">Salvar e Publicar</button>
+        </div>
+        <div class="item-componente">
+          <p><strong>Botão de Perigo</strong></p>
+          <button class="botao botao-perigo">Excluir Orçamento</button>
+        </div>
+      </section>
+
+      <section class="secao-guia">
+        <h2>Formulários</h2>
+        <div class="item-componente" style="max-width:400px;">
+          <div class="form-group">
+            <label class="form-label" for="exemplo-form-nome">Nome Completo</label>
+            <input class="form-input" type="text" id="exemplo-form-nome" placeholder="Digite seu nome aqui...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="exemplo-form-email">E-mail</label>
+            <input class="form-input" type="email" id="exemplo-form-email" placeholder="seu-email@exemplo.com">
+          </div>
+        </div>
+      </section>
+
+      <section class="secao-guia">
+        <h2>Tabelas</h2>
+        <div class="item-componente">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome do Cliente</th>
+                <th>Email</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>João da Silva</td>
+                <td>joao@email.com</td>
+                <td>
+                  <button class="botao botao-secundario botao-pequeno">Editar</button>
+                  <button class="botao botao-perigo botao-pequeno">Excluir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="secao-guia">
+        <h2>Cards</h2>
+        <div class="item-componente" style="max-width:400px;">
+          <div class="card">
+            <div class="card-header">Título do Card</div>
+            <div class="card-body">
+              <p>Este é o corpo do card</p>
+            </div>
+            <div class="card-footer">
+              <button class="botao botao-primario">Ver Detalhes</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Detours Informática. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="src/js/main.js"></script>
+</body>
+</html>

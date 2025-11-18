@@ -1,0 +1,43 @@
+/* src/css/main.css */
+
+/**
+ * 1. BASE
+ */
+ @import url('./base/_reset.css');
+ @import url('./base/_variables.css');
+ @import url('./base/_base.css');
+ 
+ /**
+  * 2. LAYOUT
+  */
+ @import url('./layout/_header.css');
+ @import url('./layout/_sidebar.css');
+ @import url('./layout/_footer.css');
+ @import url('./layout/_main-content.css');
+
+ /**
+  * 3. COMPONENTES
+  */
+ @import url('./components/_button.css');
+ @import url('./components/_form.css');
+ @import url('./components/_table.css');
+ @import url('./components/_card.css');
+ @import url("./components/_dropdown.css");
+ @import url("./components/_passwordToggle.css");
+
+  /**
+  * 4. PÁGINAS ESPECÍFICAS
+  */
+ @import url('./pages/_login.css');
+ @import url('./pages/_cadastro.css');
+ @import url('./pages/_listagemClientes.css');
+ @import url('./pages/_redefinirSenha.css');
+ @import url('./pages/_enviarEmailRedefinicao.css');
+ @import url('./pages/_telaUsuario.css');
+ @import url('./pages/_orcamentosCliente.css');
+ @import url('./pages/_editarDadosClientes.css');
+ @import url('./pages/_carrinhoClientes.css');
+ @import url('./pages/_catalogoClientes.css');
+ @import url('./pages/_gerenciarOrcamentos.css');
+ @import url('./pages/_catalogoAdmin.css');
+ @import url('./pages/_pedidosClientes.css');

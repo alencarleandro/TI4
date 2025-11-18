@@ -1,0 +1,37 @@
+/* src/css/components/_card.css */
+
+.card {
+  /* O container principal do card. */
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-bordas);
+  border-radius: var(--raio-borda);
+  box-shadow: var(--sombra-pequena);
+  overflow: hidden; /* Garante que elementos internos não "vazem" para fora das bordas arredondadas. */
+  transition: var(--transicao-padrao);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-media);
+  transform: translateY(-2px); /* Efeito sutil de elevação ao passar o mouse. */
+}
+
+.card-header {
+  /* Opcional: um cabeçalho para o card. */
+  padding: var(--espacamento-m);
+  border-bottom: 1px solid var(--cor-bordas);
+  font-weight: var(--peso-fonte-negrito);
+  background-color: var(--cor-fundo-secundario);
+}
+
+.card-body {
+  /* O corpo principal onde o conteúdo do card vive. */
+  padding: var(--espacamento-m);
+}
+
+.card-footer {
+  /* Opcional: um rodapé para o card, ideal para botões de ação. */
+  padding: var(--espacamento-m);
+  border-top: 1px solid var(--cor-bordas);
+  background-color: var(--cor-fundo-secundario);
+  text-align: right; /* Alinha o conteúdo (botões) à direita por padrão. */
+}

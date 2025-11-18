@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Detours OS</title>
+    <link rel="stylesheet" href="../src/css/main.css">
+</head>
+
+<!-- LOADING OVERLAY (global) -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Processando...</p>
+</div>
+
+<body>
+    <!-- LAYOUT -->
+    <div class="layout">
+
+    <main class="login-container-split">
+
+    <!-- Lado esquerdo: imagem -->
+    <div class="login-imagem">
+        <img src="../src/assets/images/img_telaLogin.svg" alt="Ilustração de login">
+    </div>
+
+    <!-- Lado direito: formulário -->
+    <div class="login-form">
+        <h2>Login</h2>
+
+        <div class="form-group">
+            <label class="form-label" for="email">E-mail</label>
+            <input type="email" id="email" class="form-input" placeholder="seu@email.com">
+        </div>
+
+        <div class="form-group form-group-password">
+            <label class="form-label" for="senha">Senha</label>
+            <div class="input-wrapper">
+                <input type="password" id="senha" class="form-input" placeholder="Sua senha">
+                <button type="button" class="password-toggle-btn" aria-label="Mostrar ou ocultar senha"></button>
+            </div>
+        </div>
+
+        <div class="form-group-options">
+            <label class="checkbox-label">
+            <input type="checkbox"> Lembrar de mim
+            </label>
+            <a href="enviarEmailRedefinicao.html" class="link-esqueci-senha">Esqueceu a senha?</a>
+        </div>
+
+        <button id="btnLogin" class="botao botao-primario full-width">Entrar</button>
+
+        <p class="texto-cadastro">
+            Não tem uma conta? <a href="cadastro.html">Inscrever-se</a>
+        </p>
+
+        </div>
+    </main>
+    </div>
+
+    <script type="module" src="../src/js/main.js"></script>
+</body>
+
+</html>

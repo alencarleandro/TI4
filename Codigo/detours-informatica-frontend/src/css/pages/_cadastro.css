@@ -1,0 +1,338 @@
+/*
+ * ==========================================================================
+ * IMPORTAÇÃO DO ARQUIVO BASE
+ * ==========================================================================
+ * (Estou assumindo um caminho relativo. Ajuste se necessário.)
+ */
+@import url('../base/_variables.css');
+
+
+/* ==============================
+   CONFIGURAÇÃO GLOBAL - CADASTRO.CSS
+   ============================== */
+body {
+    overflow-x: hidden;
+    font-family: var(--fonte-principal);
+    margin: 0;
+    padding: 0;
+    background: var(--cor-fundo-secundario);
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+/* ===================== LOADING OVERLAY ===================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    color: white;
+    font-size: 18px;
+    gap: 15px;
+    display: none;
+    /* Mantém oculto até ser ativado */
+}
+
+.loading-spinner {
+    width: 55px;
+    height: 55px;
+    border: 6px solid #ffffff;
+    border-top: 6px solid #6f8bfd;
+    /* cor combinando com o sistema */
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =================================================== */
+
+/* ==============================
+     LAYOUT PRINCIPAL
+     ============================== */
+.layout {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--cor-marca-clara), var(--cor-marca-mais-clara));
+    padding: var(--espacamento-g);
+}
+
+.cadastro-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    max-width: 90%;
+    background: var(--cor-fundo-principal);
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra-media);
+    flex-wrap: wrap;
+}
+
+/* ==============================
+     LADO ESQUERDO - IMAGEM
+     ============================== */
+.cadastro-imagem {
+    flex: 1 1 300px;
+    background-color: var(--cor-marca-clara);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--espacamento-g);
+}
+
+.cadastro-imagem img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ==============================
+     LADO DIREITO - FORMULÁRIO
+     ============================== */
+.cadastro-form {
+    flex: 1 1 300px;
+    padding: var(--espacamento-gg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacamento-m);
+    background-color: var(--cor-fundo-principal);
+    border-radius: var(--raio-borda);
+    overflow-y: auto;
+    max-height: calc(100vh - (2 * var(--espacamento-gg)));
+}
+
+.top-form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cadastro-form h2 {
+    font-size: var(--tamanho-fonte-h2);
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+    position: relative;
+    margin-bottom: var(--espacamento-m);
+}
+
+.cadastro-form h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 40px;
+    height: 3px;
+    background-color: var(--cor-acao-primaria);
+    border-radius: 2px;
+}
+
+/* ==============================
+     GRUPO DE CAMPOS
+     ============================== */
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espacamento-m);
+}
+
+.campos.oculto {
+    display: none;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--espacamento-p);
+    font-weight: var(--peso-fonte-negrito);
+    color: var(--cor-texto-principal);
+}
+
+.form-input {
+    width: 100%;
+    padding: var(--espacamento-p) var(--espacamento-m);
+    border: 1px solid var(--cor-bordas);
+    border-radius: var(--raio-borda);
+    font-size: var(--tamanho-fonte-base);
+    font-family: var(--fonte-principal);
+    transition: var(--transicao-padrao);
+    background-color: var(--cor-fundo-principal);
+    box-shadow: var(--sombra-pequena);
+}
+
+.form-input:focus {
+    border-color: var(--cor-acao-primaria);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(26, 163, 187, 0.2);
+}
+
+/* Radios */
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacamento-m);
+    margin-top: var(--espacamento-p);
+}
+
+.radio-group label {
+    font-size: var(--tamanho-fonte-pequeno);
+    color: var(--cor-texto-principal);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.form-group-password .password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==============================
+     BOTÕES
+     ============================== */
+.botao {
+    display: inline-block;
+    padding: var(--espacamento-p) var(--espacamento-m);
+    font-family: var(--fonte-principal);
+    font-size: var(--tamanho-fonte-base);
+    font-weight: var(--peso-fonte-negrito);
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: var(--raio-borda);
+    transition: var(--transicao-padrao);
+}
+
+/* Botão Primário */
+.botao-primario {
+    background-color: var(--cor-acao-primaria);
+    color: var(--cor-texto-inverso);
+    border: none;
+    width: 100%;
+}
+
+.botao-primario:hover {
+    background-color: var(--cor-acao-primaria-hover);
+}
+
+/* Botão Secundário / Voltar */
+.botao-secundario,
+.botao-voltar {
+    background-color: var(--cor-fundo-secundario);
+    color: var(--cor-marca-principal);
+    border: 1px solid var(--cor-bordas);
+}
+
+.botao-secundario:hover,
+.botao-voltar:hover {
+    background-color: var(--cor-bordas);
+    color: var(--cor-texto-principal);
+}
+
+/* Botões de Status */
+.botao-sucesso {
+    background-color: var(--cor-sucesso);
+    color: var(--cor-texto-inverso);
+}
+
+.botao-sucesso:hover {
+    background-color: #218838; /* Sombra customizada de sucesso */
+}
+
+.botao-perigo {
+    background-color: var(--cor-erro);
+    color: var(--cor-texto-inverso);
+}
+
+.botao-perigo:hover {
+    background-color: #c82333; /* Sombra customizada de erro */
+}
+
+/* ==============================
+   RESPONSIVO OTIMIZADO
+   ============================== */
+@media (max-width: 900px) {
+    .cadastro-imagem {
+        display: none;
+    }
+
+    .cadastro-container {
+        flex-direction: column;
+        max-width: 400px;
+        width: 90%;
+    }
+
+    .cadastro-form {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: var(--espacamento-g);
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+        gap: var(--espacamento-m);
+    }
+
+    .form-input {
+        width: 100%;
+    }
+
+    .top-form {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--espacamento-m);
+    }
+
+    .botao-voltar {
+        width: auto;
+        padding: var(--espacamento-p) var(--espacamento-m);
+    }
+}
+
+@media (max-width: 500px) {
+    .cadastro-form {
+        padding: var(--espacamento-m);
+    }
+
+    .top-form {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .botao-voltar {
+        margin-bottom: var(--espacamento-m);
+    }
+}
